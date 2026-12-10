@@ -3,6 +3,12 @@ name: Solar dashboard
 run-name: "Solar dashboard · ${{ github.event_name == 'schedule' && 'GitHub schedule' || inputs.source || 'manual' }}"
 
 on:
+  # WHO STARTS THE TIMED RUNS — set the repository Variable SCHEDULER:
+  #   SCHEDULER = github      → GitHub's timer below (default if the Variable isn't set)
+  #   SCHEDULER = cloudflare  → the Cloudflare Worker (cloudflare-worker/worker.js);
+  #                             GitHub's own timed runs are then skipped
+  # Manual "Run workflow" clicks always run, whatever the setting.
+  #
   # GitHub's timer can run late or skip a run when it's busy, so each main run has a
   # backup 30 minutes later. Extra runs are harmless: they just refresh the dashboard;
   # the morning message is sent once a day and alerts only when something changes.
@@ -14,7 +20,7 @@ on:
     - cron: "47 8 * * *"      # 08:47 UTC =  2:17 PM IST — backup
     - cron: "17 14 * * *"     # 14:17 UTC =  7:47 PM IST — full day + health check
     - cron: "47 14 * * *"     # 14:47 UTC =  8:17 PM IST — backup
-  workflow_dispatch:           # "Run workflow" button
+  workflow_dispatch:           # "Run workflow" button — also what the Cloudflare Worker presses
     inputs:
       source:
         description: "Who started this run"
@@ -31,9 +37,21 @@ concurrency:
 
 jobs:
   build:
+    # Run only for the active scheduler (see SCHEDULER above); manual runs always.
+    if: >-
+      ${{
+        (github.event_name == 'schedule' && vars.SCHEDULER != 'cloudflare') ||
+        (github.event_name == 'workflow_dispatch' && inputs.source == 'Cloudflare timer' && vars.SCHEDULER == 'cloudflare') ||
+        (github.event_name == 'workflow_dispatch' && inputs.source != 'Cloudflare timer')
+      }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Who started this run
+        run: |
+          echo "Started by: ${{ github.event_name == 'schedule' && 'GitHub schedule' || inputs.source || 'manual' }}"
+          echo "Active scheduler (Variable SCHEDULER): ${{ vars.SCHEDULER || 'github (not set)' }}"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
@@ -73,6 +91,8 @@ jobs:
             done < <(find private-data/data -type f -print0)
           fi
           echo "Files restored from the private repo: $restored (the rest came from the cache)"
+          # your bills are edited in the private repo, so always take its copy
+          if [ -f private-data/data/bills.csv ]; then cp -f private-data/data/bills.csv data/bills.csv; echo "Using bills.csv from the private repo"; fi
 
       - name: Fetch data and build dashboard
         env:
@@ -114,6 +134,7 @@ jobs:
           UPDATE_TXT: data/resident_update.txt
           ALERTS_JSON: data/inverter_alerts.json
           FRAMES_DIR: data/frames
+          BILLS_CSV: data/bills.csv        # edit it in the private repo (data/bills.csv)
         run: python solar_chart.py --no-open
 
       - name: Save private history
