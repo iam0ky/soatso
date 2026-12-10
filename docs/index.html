@@ -104,6 +104,70 @@ th{color:var(--muted);font-weight:700}
 .fact{display:flex;gap:10px;align-items:flex-start}
 .fact .e{font-size:1.4rem;line-height:1}
 .alertsbox{margin-bottom:14px}
+.billsbox{margin-bottom:14px}
+.billsbox h2{margin-bottom:2px}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.bmode{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bmode button{font:inherit;font-size:.85rem;font-weight:700;border:0;background:transparent;color:var(--muted);padding:6px 12px;cursor:pointer}
+.bmode button.on{background:var(--sun);color:var(--on-accent)}
+.bpick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:.88rem;font-weight:700;color:var(--muted)}
+.bpick[hidden]{display:none}
+.btiles .v{white-space:nowrap}
+.btiles .v .ap{font-size:.7em;color:var(--muted);margin-right:2px}
+.bpick select, .bhead select{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;max-width:100%}
+.bgroup{margin-top:14px}
+.bgroup .gl, .billsbox .flowgl{color:var(--muted);font-size:.85rem;font-weight:700;margin-bottom:6px}
+.btiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.btiles > div{border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0;background:var(--card)}
+.bsummary{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:var(--sun-soft);border:1px solid var(--sun);font-size:1.02rem;line-height:1.45;color:var(--ink)}
+.bsummary .bs-tag{display:inline-block;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:var(--sun);color:var(--on-accent);border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:2px}
+.billsbox .flowgl{margin-top:18px;margin-bottom:0}
+.billsbox .trendgl{color:var(--muted);font-size:.85rem;font-weight:700;margin:18px 0 6px}
+.trendwrap{overflow-x:auto}
+.trend{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.trend th{font-size:.78rem;color:var(--muted);font-weight:700;text-align:right;padding:4px 8px;border-bottom:1px solid var(--line);line-height:1.2}
+.trend td{text-align:right;padding:8px;border-bottom:1px dashed var(--line);font-weight:700;color:var(--ink);white-space:nowrap}
+.trend th:first-child,.trend td:first-child{text-align:left}
+.trend .tsub{display:block;font-size:.75rem;color:var(--muted);font-weight:600}
+.trend .pos,.tnote .pos{color:#2e9d57}.trend .neg,.tnote .neg{color:#d9534f}
+.tnote{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+@media (max-width:640px){ .trend th,.trend td{padding:7px 4px} .trend td{font-size:.9rem} .trend .tsub{font-size:.7rem} }
+.fseg .sm{display:none}
+.fbars{margin-top:8px}
+.frow{margin-top:12px}
+.fhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.fhead b{font-size:1.05rem;color:var(--ink)}
+.fhead span{font-weight:800;color:var(--muted);white-space:nowrap}
+.fbar{display:flex;gap:3px;height:38px}
+.fseg{min-width:0;overflow:hidden;display:flex;align-items:center;color:#fff;font-weight:800;font-size:.95rem;white-space:nowrap}
+.fseg span{padding:0 12px;overflow:hidden;text-overflow:ellipsis}
+.fseg i{font-style:normal}
+.fseg:first-child{border-radius:10px 0 0 10px}
+.fseg:last-child{border-radius:0 10px 10px 0}
+.fs-sun{background:#f5a50a}.fs-ex{background:#ec6a36}.fs-gr{background:#2a78d6}
+.flegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.88rem;color:var(--muted)}
+.flegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:640px){ .fseg .lg{display:none} .fseg .sm{display:inline} .fbar{height:34px} .fseg{font-size:.82rem} .fseg span{padding:0 8px} .bsummary{font-size:.95rem} }
+.flowtext{margin:10px 0 0;padding:0;list-style:none}
+.flowtext li{padding:6px 0;border-top:1px dashed var(--line)}
+.netbox{display:flex;align-items:stretch;gap:8px;margin-top:14px;flex-wrap:wrap}
+.netbox .nb{flex:1 1 140px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);min-width:0}
+.netbox .nb .v{white-space:nowrap}
+.netbox .nb.hl{border-color:var(--sun);background:var(--sun-soft)}
+.netbox .nb .s{font-size:.85rem;font-weight:700;color:var(--ink);margin-top:2px}
+.netbox .op{align-self:center;font-size:1.6rem;font-weight:800;color:var(--muted)}
+.netnote{margin:8px 0 0;font-size:.92rem}
+@media (max-width:640px){
+  .netbox{flex-wrap:nowrap;gap:4px}
+  .netbox .nb{flex:1 1 0;padding:8px 8px}
+  .netbox .nb .k{font-size:.72rem}
+  .netbox .nb .v{font-size:1.15rem}
+  .netbox .nb .s{font-size:.72rem}
+  .netbox .op{font-size:1.1rem}
+}
+.bnotes{margin:10px 0 0;padding:0;list-style:none}
+.bnotes li{padding:6px 0;border-top:1px dashed var(--line)}
+.since{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .alertsbox h2{margin-bottom:4px}
 .alist{list-style:none;margin:10px 0 0;padding:0}
 .alist li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
@@ -118,6 +182,35 @@ th{color:var(--muted);font-weight:700}
 .ubtn{font:inherit;font-weight:800;font-size:.9rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
 .ubtn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
 footer{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
+/* ---- phone layout: jump links, two-up tiles, folded details (desktop unchanged) */
+.jump,.foldbtn{display:none}
+@media (max-width:640px){
+  .jump{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;z-index:20;margin:0 -12px 12px;padding:8px 12px;
+    background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{flex:none;font-weight:800;font-size:.85rem;color:var(--ink);text-decoration:none;border:1px solid var(--line);
+    background:var(--card);border-radius:999px;padding:8px 14px;min-height:36px}
+  .jump a.on{background:var(--sun);border-color:var(--sun);color:var(--on-accent)}
+  .wrap > section{scroll-margin-top:62px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .grid .card{padding:10px 10px}
+  .grid .card .k{font-size:.75rem}
+  .grid .card .v{font-size:1.15rem;white-space:nowrap}
+  .grid .card .v small{display:block;font-size:.72rem}
+  .btiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .btiles > div{padding:10px 12px}
+  .btiles > div:last-child:nth-child(odd){grid-column:1 / -1}
+  .btiles .k{font-size:.78rem}
+  .btiles .v{font-size:1.2rem}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fact{flex-direction:column;gap:4px;font-size:.88rem}
+  .tabs button,.bmode button{min-height:40px}
+  .bhead .bmode{width:100%} .bmode button{flex:1}
+  .foldbtn{display:block;width:100%;margin-top:12px;font:inherit;font-weight:800;font-size:.9rem;color:var(--ink);
+    background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+  .mobfold.folded > :not(:first-child):not(.keep):not(.foldbtn){display:none}
+  .billsbox.folded .mf{display:none}
+}
 </style>
 </head>
 <body>
@@ -128,8 +221,9 @@ footer{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
     <div><h1 id="name">My Solar</h1><div class="sub" id="updated"></div></div>
     <label class="themepick">Theme <select id="themeSel"><option value="clean">Clean</option><option value="leaf">Leaf</option><option value="night">Night</option><option value="sunny">Sunny</option></select></label>
   </header>
+  <nav class="jump" id="jump" aria-label="Jump to section"></nav>
 
-  <section class="hero">
+  <section class="hero" id="secToday">
     <div class="label">Today so far</div>
     <div class="big" id="today">0 <small>units</small></div>
     <div class="note" id="todayNote"></div>
@@ -138,19 +232,19 @@ footer{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
   <section class="card update" id="update" hidden>
     <div class="k">Morning update for residents</div>
     <pre id="updateText"></pre>
-    <div class="ubtns">
+    <div class="ubtns keep">
       <a class="ubtn wa" id="waShare" target="_blank" rel="noopener">Share on WhatsApp</a>
       <button class="ubtn" id="copyUpdate" type="button">Copy text</button>
     </div>
   </section>
 
-  <section class="grid">
+  <section class="grid" id="secTotals">
     <div class="card"><div class="k">This month</div><div class="v" id="month">–</div></div>
     <div class="card"><div class="k">This year</div><div class="v" id="year">–</div></div>
     <div class="card"><div class="k">All time</div><div class="v" id="all">–</div></div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="secCharts">
     <div class="tabs" role="tablist">
       <button data-v="today" class="on">Today</button>
       <button data-v="days">Last 30 days</button>
@@ -181,6 +275,8 @@ footer{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
 
   <section class="facts" id="facts"></section>
 
+  <section class="card billsbox" id="billsCard" hidden></section>
+
   <section class="card health" id="health" hidden></section>
 
   <section class="card alertsbox" id="alertsCard" hidden></section>
@@ -188,7 +284,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
 </div>
 
 <script>
-const D = {"alerts": {"items": [{"id": "179671628716978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-12-08 13:21", "end": "2026-12-08 13:25", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179671580716978911600", "code": "9", "name": "AC_WU_U nderVolt_Fault F42", "level": "warning", "start": "2026-12-08 13:13", "end": "2026-12-08 13:15", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179671184316978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-12-08 12:07", "end": "2026-12-08 12:32", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179645187716978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-12-05 11:54", "end": "2026-12-05 12:17", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179645025516978911601", "code": "10", "name": "AC_VW_O verVolt_Fault F43", "level": "warning", "start": "2026-12-05 11:27", "end": "2026-12-05 11:54", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179645025516978911603", "code": "12", "name": "AC_UV_O verVolt_Fault F45", "level": "warning", "start": "2026-12-05 11:27", "end": "2026-12-05 11:54", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179645025516978911599", "code": "8", "name": "AC_WU_O verVolt_Fault F41", "level": "warning", "start": "2026-12-05 11:27", "end": "2026-12-05 11:54", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179627807416978911582", "code": "7", "name": "DC_VoltLo w_Fault F56", "level": "warning", "start": "2026-12-03 11:37", "end": "2026-12-03 11:39", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179620960416978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-12-02 16:36", "end": "2026-12-02 16:59", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179620816216978911582", "code": "7", "name": "DC_VoltLo w_Fault F56", "level": "warning", "start": "2026-12-02 16:12", "end": "2026-12-02 16:36", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179592475516978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-11-29 09:29", "end": "2026-11-29 11:08", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179592313316978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-11-29 09:02", "end": "2026-11-29 09:29", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179592013016978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-11-29 08:12", "end": "2026-11-29 09:02", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179568464416978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-11-26 14:47", "end": "2026-11-27 06:11", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179567905616978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-11-26 13:14", "end": "2026-11-26 14:44", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179566968416978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-11-26 10:38", "end": "2026-11-26 13:11", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179566806216978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-11-26 10:11", "end": "2026-11-26 10:38", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179560849916978911582", "code": "7", "name": "DC_VoltLo w_Fault F56", "level": "warning", "start": "2026-11-25 17:38", "end": "2026-11-25 17:40", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179559173916978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-11-25 12:58", "end": "2026-11-25 13:00", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179556819416978911600", "code": "9", "name": "AC_WU_U nderVolt_Fault F42", "level": "warning", "start": "2026-11-25 06:26", "end": "2026-11-25 06:29", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179517587516978911600", "code": "9", "name": "AC_WU_U nderVolt_Fault F42", "level": "warning", "start": "2026-11-20 17:27", "end": "2026-11-20 17:29", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179515809516978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-11-20 12:31", "end": "2026-11-20 12:33", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179515725416978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-11-20 12:17", "end": "2026-11-20 12:20", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179514974616978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-11-20 10:12", "end": "2026-11-20 10:35", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179514818516978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-11-20 09:46", "end": "2026-11-20 10:12", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179498005016978911582", "code": "7", "name": "DC_VoltLo w_Fault F56", "level": "warning", "start": "2026-11-18 11:04", "end": "2026-11-18 11:15", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179464422016978911600", "code": "9", "name": "AC_WU_U nderVolt_Fault F42", "level": "warning", "start": "2026-11-14 13:47", "end": "2026-11-14 13:50", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179446029516978911582", "code": "7", "name": "DC_VoltLo w_Fault F56", "level": "warning", "start": "2026-11-12 10:41", "end": "2026-11-12 10:50", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}], "available": true}, "name": "Sumukha Opal - Solar Status", "capacity": 37.2, "daily": [["2026-09-15", 0.5], ["2026-09-16", 95.0], ["2026-09-17", 211.4], ["2026-09-18", 212.7], ["2026-09-19", 189.2], ["2026-09-20", 127.3], ["2026-09-21", 184.6], ["2026-09-22", 104.4], ["2026-09-23", 99.1], ["2026-09-24", 155.6], ["2026-09-25", 134.7], ["2026-09-26", 217.2], ["2026-09-27", 178.8], ["2026-09-28", 198.5], ["2026-09-29", 181.6], ["2026-09-30", 204.0], ["2026-10-01", 181.6], ["2026-10-02", 223.7], ["2026-10-03", 216.5], ["2026-10-04", 188.3], ["2026-10-05", 140.8], ["2026-10-06", 214.4], ["2026-10-07", 187.1], ["2026-10-08", 211.3], ["2026-10-09", 154.6], ["2026-10-10", 200.1], ["2026-10-11", 230.2], ["2026-10-12", 195.5], ["2026-10-13", 226.6], ["2026-10-14", 196.4], ["2026-10-15", 169.2], ["2026-10-16", 95.2], ["2026-10-17", 194.2], ["2026-10-18", 92.6], ["2026-10-19", 204.4], ["2026-10-20", 203.3], ["2026-10-21", 141.7], ["2026-10-22", 73.0], ["2026-10-23", 90.6], ["2026-10-24", 80.4], ["2026-10-25", 91.3], ["2026-10-26", 150.3], ["2026-10-27", 174.9], ["2026-10-28", 172.6], ["2026-10-29", 177.2], ["2026-10-30", 159.8], ["2026-10-31", 150.5], ["2026-11-01", 158.2], ["2026-11-02", 115.6], ["2026-11-03", 113.1], ["2026-11-04", 63.7], ["2026-11-05", 131.6], ["2026-11-06", 108.5], ["2026-11-07", 116.1], ["2026-11-08", 127.9], ["2026-11-09", 139.1], ["2026-11-10", 152.7], ["2026-11-11", 149.0], ["2026-11-12", 161.1], ["2026-11-13", 161.9], ["2026-11-14", 158.3], ["2026-11-15", 88.7], ["2026-11-16", 130.9], ["2026-11-17", 143.4], ["2026-11-18", 152.9], ["2026-11-19", 151.9], ["2026-11-20", 137.1], ["2026-11-21", 149.3], ["2026-11-22", 140.9], ["2026-11-23", 140.8], ["2026-11-24", 68.1], ["2026-11-25", 80.7], ["2026-11-26", 15.6], ["2026-11-27", 100.8], ["2026-11-28", 129.7], ["2026-11-29", 87.2], ["2026-11-30", 166.0], ["2026-12-01", 148.4], ["2026-12-02", 84.6], ["2026-12-03", 149.0], ["2026-12-04", 151.7], ["2026-12-05", 119.8], ["2026-12-06", 127.9], ["2026-12-07", 160.1], ["2026-12-08", 150.3], ["2026-12-09", 136.4]], "curve": [], "strings": {"names": ["PV1", "PV2"], "today": {"labels": [], "series": {"PV1": [], "PV2": []}}, "days": [{"date": "2026-11-11", "PV1": {"kwh": 100.0, "p": 14708.7, "v": 557.3, "i": 26.41, "imax": 28.6}, "PV2": {"kwh": 53.11, "p": 7757.2, "v": 559.5, "i": 13.87, "imax": 15.3}}, {"date": "2026-11-12", "PV1": {"kwh": 108.56, "p": 15550.6, "v": 551.7, "i": 28.19, "imax": 30.6}, "PV2": {"kwh": 57.85, "p": 8220.6, "v": 562.6, "i": 14.61, "imax": 15.6}}, {"date": "2026-11-13", "PV1": {"kwh": 108.66, "p": 15432.1, "v": 550.4, "i": 28.06, "imax": 30.8}, "PV2": {"kwh": 58.04, "p": 8082.9, "v": 559.7, "i": 14.45, "imax": 15.5}}, {"date": "2026-11-14", "PV1": {"kwh": 107.05, "p": 15504.6, "v": 545.9, "i": 28.53, "imax": 33.7}, "PV2": {"kwh": 56.56, "p": 8106.6, "v": 555.8, "i": 14.65, "imax": 17.1}}, {"date": "2026-11-15", "PV1": {"kwh": 60.3, "p": 6778.8, "v": 586.0, "i": 11.58, "imax": 24.4}, "PV2": {"kwh": 31.3, "p": 3507.6, "v": 590.6, "i": 5.94, "imax": 13.3}}, {"date": "2026-11-16", "PV1": {"kwh": 89.03, "p": 13109.7, "v": 569.5, "i": 23.05, "imax": 29.1}, "PV2": {"kwh": 46.44, "p": 6863.3, "v": 571.9, "i": 12.01, "imax": 15.0}}, {"date": "2026-11-17", "PV1": {"kwh": 96.46, "p": 14527.8, "v": 550.3, "i": 26.47, "imax": 31.1}, "PV2": {"kwh": 51.0, "p": 7593.9, "v": 558.5, "i": 13.62, "imax": 15.9}}, {"date": "2026-11-18", "PV1": {"kwh": 103.24, "p": 14780.0, "v": 553.3, "i": 26.8, "imax": 29.6}, "PV2": {"kwh": 54.87, "p": 7736.4, "v": 565.1, "i": 13.73, "imax": 15.3}}, {"date": "2026-11-19", "PV1": {"kwh": 101.64, "p": 14340.8, "v": 553.4, "i": 25.92, "imax": 28.2}, "PV2": {"kwh": 53.89, "p": 7490.4, "v": 562.4, "i": 13.32, "imax": 14.4}}, {"date": "2026-11-20", "PV1": {"kwh": 92.25, "p": 14424.7, "v": 551.8, "i": 26.32, "imax": 29.0}, "PV2": {"kwh": 48.5, "p": 7457.1, "v": 556.6, "i": 13.48, "imax": 14.7}}, {"date": "2026-11-21", "PV1": {"kwh": 101.24, "p": 14386.5, "v": 552.9, "i": 26.02, "imax": 28.3}, "PV2": {"kwh": 52.95, "p": 7435.4, "v": 559.8, "i": 13.29, "imax": 14.6}}, {"date": "2026-11-22", "PV1": {"kwh": 94.97, "p": 13595.1, "v": 557.8, "i": 24.38, "imax": 27.3}, "PV2": {"kwh": 49.74, "p": 7084.4, "v": 565.4, "i": 12.53, "imax": 13.9}}, {"date": "2026-11-23", "PV1": {"kwh": 94.4, "p": 14658.4, "v": 543.7, "i": 26.97, "imax": 32.4}, "PV2": {"kwh": 49.81, "p": 7655.3, "v": 554.9, "i": 13.8, "imax": 17.4}}, {"date": "2026-11-24", "PV1": {"kwh": 49.17, "p": 6803.3, "v": 578.8, "i": 11.75, "imax": 33.1}, "PV2": {"kwh": 25.43, "p": 3503.7, "v": 576.3, "i": 6.03, "imax": 16.6}}, {"date": "2026-11-25", "PV1": {"kwh": 56.35, "p": 8643.6, "v": 575.9, "i": 15.17, "imax": 35.8}, "PV2": {"kwh": 28.9, "p": 4447.5, "v": 578.9, "i": 7.78, "imax": 18.3}}, {"date": "2026-11-26", "PV1": {"kwh": 12.16, "p": 101.1, "v": 666.6, "i": 0.15, "imax": 27.7}, "PV2": {"kwh": 6.15, "p": 61.4, "v": 669.4, "i": 0.09, "imax": 14.0}}, {"date": "2026-11-27", "PV1": {"kwh": 69.51, "p": 11761.4, "v": 559.6, "i": 21.18, "imax": 37.5}, "PV2": {"kwh": 35.81, "p": 6046.7, "v": 568.5, "i": 10.7, "imax": 19.3}}, {"date": "2026-11-28", "PV1": {"kwh": 85.48, "p": 12653.7, "v": 559.2, "i": 22.67, "imax": 32.0}, "PV2": {"kwh": 44.78, "p": 6636.3, "v": 564.1, "i": 11.8, "imax": 16.8}}, {"date": "2026-11-29", "PV1": {"kwh": 59.92, "p": 12707.9, "v": 569.7, "i": 22.5, "imax": 32.5}, "PV2": {"kwh": 31.03, "p": 6622.6, "v": 573.9, "i": 11.61, "imax": 16.6}}, {"date": "2026-11-30", "PV1": {"kwh": 111.15, "p": 15676.9, "v": 546.1, "i": 28.71, "imax": 30.9}, "PV2": {"kwh": 58.94, "p": 8175.1, "v": 558.5, "i": 14.64, "imax": 15.9}}, {"date": "2026-12-01", "PV1": {"kwh": 98.92, "p": 15264.8, "v": 549.0, "i": 27.82, "imax": 30.0}, "PV2": {"kwh": 51.74, "p": 7936.0, "v": 561.5, "i": 14.14, "imax": 15.3}}, {"date": "2026-12-02", "PV1": {"kwh": 59.97, "p": 8895.6, "v": 577.8, "i": 15.42, "imax": 38.7}, "PV2": {"kwh": 31.23, "p": 4631.2, "v": 582.7, "i": 7.98, "imax": 19.3}}, {"date": "2026-12-03", "PV1": {"kwh": 100.24, "p": 14573.6, "v": 554.6, "i": 26.42, "imax": 31.1}, "PV2": {"kwh": 52.8, "p": 7586.8, "v": 564.5, "i": 13.5, "imax": 15.7}}, {"date": "2026-12-04", "PV1": {"kwh": 102.04, "p": 14747.7, "v": 550.2, "i": 26.86, "imax": 31.4}, "PV2": {"kwh": 53.73, "p": 7674.7, "v": 559.6, "i": 13.73, "imax": 16.0}}, {"date": "2026-12-05", "PV1": {"kwh": 81.1, "p": 8546.8, "v": 594.9, "i": 15.19, "imax": 29.0}, "PV2": {"kwh": 42.86, "p": 4441.6, "v": 600.5, "i": 7.81, "imax": 15.0}}, {"date": "2026-12-06", "PV1": {"kwh": 85.96, "p": 12057.3, "v": 574.2, "i": 21.07, "imax": 30.0}, "PV2": {"kwh": 45.06, "p": 6263.7, "v": 573.5, "i": 10.95, "imax": 15.5}}, {"date": "2026-12-07", "PV1": {"kwh": 107.33, "p": 15237.5, "v": 546.6, "i": 27.89, "imax": 29.7}, "PV2": {"kwh": 56.86, "p": 7926.7, "v": 558.6, "i": 14.2, "imax": 15.1}}, {"date": "2026-12-08", "PV1": {"kwh": 100.33, "p": 13576.1, "v": 557.2, "i": 24.92, "imax": 30.2}, "PV2": {"kwh": 53.47, "p": 7055.7, "v": 567.7, "i": 12.7, "imax": 15.6}}, {"date": "2026-12-09", "PV1": {"kwh": 92.18, "p": 13849.8, "v": 559.2, "i": 24.88, "imax": 32.6}, "PV2": {"kwh": 48.25, "p": 7196.2, "v": 567.6, "i": 12.71, "imax": 16.4}}], "branches": null, "health": {"status": "good", "headline": "Both inputs (PV1, PV2) healthy and in balance.", "items": [], "checked": ["2026-12-07", "2026-12-08", "2026-12-09"], "count": 2}, "panels": {"PV1": {"n": 15, "est": false, "v": 570, "ipeak": 33.7, "p": 2, "est_p": false, "p_how": "config", "total": 30, "vrel": -1.5}, "PV2": {"n": 15, "est": false, "v": 574, "ipeak": 17.4, "p": 2, "est_p": false, "p_how": "config", "total": 30, "vrel": 1.5}, "_meta": {"cap_panels": 60, "sum": 60, "panel_watts": 625.0}}, "panel_watts": 625.0}, "lat": 12.9041819, "lng": 77.5906957, "update": {"text": "\u2600\ufe0f Sumukha Opal - Solar Status\nThursday, 10 Dec 2026\n\nYesterday our rooftop made *136 units* \u2014 right on track \ud83d\udc4d.\n\n\ud83c\udf24\ufe0f *Today's forecast for Bengaluru:* Plenty of sunshine with the odd cloud \u2014 the panels should do well. We expect around *130\u2013170 units*, with about 10.9 hours of sunshine.\n\ud83c\udf21\ufe0f 16\u201329\u00b0C \u00b7 \u2601\ufe0f 57% cloud \u00b7 \ud83c\udf27\ufe0f 0% chance of rain \u00b7 \ud83d\udca7 61% humidity \u00b7 \ud83d\udca8 up to 16 km/h\n\nThis month so far: 1,228 units\nLast month (November): 3,741 units", "date": "2026-12-10"}, "alert_days": 30, "generated": "10 Dec 2026, 05:12 AM", "generated_ts": 1796859779, "tz_offset": 330, "run_times": [467, 827, 1187]};
+const D = {"alerts": {"items": [{"id": "179671628716978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-12-08 13:21", "end": "2026-12-08 13:25", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179671580716978911600", "code": "9", "name": "AC_WU_U nderVolt_Fault F42", "level": "warning", "start": "2026-12-08 13:13", "end": "2026-12-08 13:15", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179671184316978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-12-08 12:07", "end": "2026-12-08 12:32", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179645187716978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-12-05 11:54", "end": "2026-12-05 12:17", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179645025516978911601", "code": "10", "name": "AC_VW_O verVolt_Fault F43", "level": "warning", "start": "2026-12-05 11:27", "end": "2026-12-05 11:54", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179645025516978911603", "code": "12", "name": "AC_UV_O verVolt_Fault F45", "level": "warning", "start": "2026-12-05 11:27", "end": "2026-12-05 11:54", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179645025516978911599", "code": "8", "name": "AC_WU_O verVolt_Fault F41", "level": "warning", "start": "2026-12-05 11:27", "end": "2026-12-05 11:54", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179627807416978911582", "code": "7", "name": "DC_VoltLo w_Fault F56", "level": "warning", "start": "2026-12-03 11:37", "end": "2026-12-03 11:39", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179620960416978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-12-02 16:36", "end": "2026-12-02 16:59", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179620816216978911582", "code": "7", "name": "DC_VoltLo w_Fault F56", "level": "warning", "start": "2026-12-02 16:12", "end": "2026-12-02 16:36", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179592475516978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-11-29 09:29", "end": "2026-11-29 11:08", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179592313316978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-11-29 09:02", "end": "2026-11-29 09:29", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179592013016978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-11-29 08:12", "end": "2026-11-29 09:02", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179568464416978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-11-26 14:47", "end": "2026-11-27 06:11", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179567905616978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-11-26 13:14", "end": "2026-11-26 14:44", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179566968416978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-11-26 10:38", "end": "2026-11-26 13:11", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179566806216978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-11-26 10:11", "end": "2026-11-26 10:38", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179560849916978911582", "code": "7", "name": "DC_VoltLo w_Fault F56", "level": "warning", "start": "2026-11-25 17:38", "end": "2026-11-25 17:40", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179559173916978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-11-25 12:58", "end": "2026-11-25 13:00", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179556819416978911600", "code": "9", "name": "AC_WU_U nderVolt_Fault F42", "level": "warning", "start": "2026-11-25 06:26", "end": "2026-11-25 06:29", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179517587516978911600", "code": "9", "name": "AC_WU_U nderVolt_Fault F42", "level": "warning", "start": "2026-11-20 17:27", "end": "2026-11-20 17:29", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179515809516978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-11-20 12:31", "end": "2026-11-20 12:33", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179515725416978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-11-20 12:17", "end": "2026-11-20 12:20", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179514974616978911593", "code": "2", "name": "AC_NoUtillity_Fault  F35", "level": "warning", "start": "2026-11-20 10:12", "end": "2026-11-20 10:35", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179514818516978911616", "code": "9", "name": "BusUnbalance_Fault   F26", "level": "warning", "start": "2026-11-20 09:46", "end": "2026-11-20 10:12", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179498005016978911582", "code": "7", "name": "DC_VoltLo w_Fault F56", "level": "warning", "start": "2026-11-18 11:04", "end": "2026-11-18 11:15", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179464422016978911600", "code": "9", "name": "AC_WU_U nderVolt_Fault F42", "level": "warning", "start": "2026-11-14 13:47", "end": "2026-11-14 13:50", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}, {"id": "179446029516978911582", "code": "7", "name": "DC_VoltLo w_Fault F56", "level": "warning", "start": "2026-11-12 10:41", "end": "2026-11-12 10:50", "ongoing": false, "device": "Inverter \u2026E4E6", "reason": "", "solution": ""}], "available": true}, "name": "Sumukha Opal - Solar Status", "capacity": 37.2, "daily": [["2026-09-15", 0.5], ["2026-09-16", 95.0], ["2026-09-17", 211.4], ["2026-09-18", 212.7], ["2026-09-19", 189.2], ["2026-09-20", 127.3], ["2026-09-21", 184.6], ["2026-09-22", 104.4], ["2026-09-23", 99.1], ["2026-09-24", 155.6], ["2026-09-25", 134.7], ["2026-09-26", 217.2], ["2026-09-27", 178.8], ["2026-09-28", 198.5], ["2026-09-29", 181.6], ["2026-09-30", 204.0], ["2026-10-01", 181.6], ["2026-10-02", 223.7], ["2026-10-03", 216.5], ["2026-10-04", 188.3], ["2026-10-05", 140.8], ["2026-10-06", 214.4], ["2026-10-07", 187.1], ["2026-10-08", 211.3], ["2026-10-09", 154.6], ["2026-10-10", 200.1], ["2026-10-11", 230.2], ["2026-10-12", 195.5], ["2026-10-13", 226.6], ["2026-10-14", 196.4], ["2026-10-15", 169.2], ["2026-10-16", 95.2], ["2026-10-17", 194.2], ["2026-10-18", 92.6], ["2026-10-19", 204.4], ["2026-10-20", 203.3], ["2026-10-21", 141.7], ["2026-10-22", 73.0], ["2026-10-23", 90.6], ["2026-10-24", 80.4], ["2026-10-25", 91.3], ["2026-10-26", 150.3], ["2026-10-27", 174.9], ["2026-10-28", 172.6], ["2026-10-29", 177.2], ["2026-10-30", 159.8], ["2026-10-31", 150.5], ["2026-11-01", 158.2], ["2026-11-02", 115.6], ["2026-11-03", 113.1], ["2026-11-04", 63.7], ["2026-11-05", 131.6], ["2026-11-06", 108.5], ["2026-11-07", 116.1], ["2026-11-08", 127.9], ["2026-11-09", 139.1], ["2026-11-10", 152.7], ["2026-11-11", 149.0], ["2026-11-12", 161.1], ["2026-11-13", 161.9], ["2026-11-14", 158.3], ["2026-11-15", 88.7], ["2026-11-16", 130.9], ["2026-11-17", 143.4], ["2026-11-18", 152.9], ["2026-11-19", 151.9], ["2026-11-20", 137.1], ["2026-11-21", 149.3], ["2026-11-22", 140.9], ["2026-11-23", 140.8], ["2026-11-24", 68.1], ["2026-11-25", 80.7], ["2026-11-26", 15.6], ["2026-11-27", 100.8], ["2026-11-28", 129.7], ["2026-11-29", 87.2], ["2026-11-30", 166.0], ["2026-12-01", 148.4], ["2026-12-02", 84.6], ["2026-12-03", 149.0], ["2026-12-04", 151.7], ["2026-12-05", 119.8], ["2026-12-06", 127.9], ["2026-12-07", 160.1], ["2026-12-08", 150.3], ["2026-12-09", 136.4], ["2026-12-10", 27.4]], "curve": [["06:10", 0.0], ["06:15", 0.0], ["06:20", 0.0], ["06:25", 0.0], ["06:30", 0.09], ["06:35", 0.2], ["06:40", 0.44], ["06:45", 0.62], ["06:50", 0.86], ["06:55", 1.06], ["07:00", 1.53], ["07:05", 1.54], ["07:10", 1.97], ["07:15", 2.37], ["07:20", 2.81], ["07:25", 3.18], ["07:30", 4.38], ["07:35", 4.96], ["07:40", 5.61], ["07:45", 6.13], ["07:50", 6.18], ["07:55", 6.94], ["08:00", 7.58], ["08:05", 7.7], ["08:10", 9.15], ["08:15", 9.58], ["08:20", 10.22], ["08:25", 10.83], ["08:30", 11.45], ["08:35", 12.1], ["08:40", 12.79], ["08:45", 13.16], ["08:50", 13.79], ["08:55", 14.25], ["09:00", 14.48], ["09:05", 15.16], ["09:10", 16.07], ["09:15", 16.35], ["09:20", 16.82], ["09:25", 16.98], ["09:30", 17.17], ["09:35", 17.49], ["09:40", 17.91], ["09:45", 18.06]], "strings": {"names": ["PV1", "PV2"], "today": {"labels": ["06:16", "06:18", "06:20", "06:22", "06:24", "06:26", "06:28", "06:30", "06:32", "06:34", "06:36", "06:38", "06:40", "06:42", "06:44", "06:46", "06:48", "06:50", "06:52", "06:54", "06:56", "06:58", "07:00", "07:02", "07:04", "07:06", "07:08", "07:10", "07:12", "07:14", "07:16", "07:18", "07:20", "07:22", "07:24", "07:26", "07:28", "07:30", "07:32", "07:34", "07:36", "07:38", "07:40", "07:42", "07:44", "07:46", "07:48", "07:50", "07:52", "07:54", "07:56", "07:58", "08:00", "08:02", "08:04", "08:06", "08:08", "08:10", "08:12", "08:14", "08:16", "08:18", "08:20", "08:22", "08:24", "08:26", "08:28", "08:30", "08:32", "08:34", "08:36", "08:38", "08:40", "08:42", "08:44", "08:46", "08:48", "08:50", "08:52", "08:54", "08:56", "08:58", "09:00", "09:02", "09:04", "09:06", "09:08", "09:10", "09:12", "09:14", "09:16", "09:18", "09:20", "09:22", "09:24", "09:26", "09:28", "09:30", "09:32", "09:34", "09:36", "09:38", "09:40", "09:42", "09:44", "09:46", "09:48"], "series": {"PV1": [0.11, 0.11, 0.11, 0.11, 0.12, 0.12, 0.16, 0.17, 0.17, 0.23, 0.28, 0.29, 0.33, 0.36, 0.44, 0.51, 0.57, 0.57, 0.63, 0.71, 0.82, 0.75, 0.89, 1.0, 1.03, 1.0, 1.03, 1.07, 1.11, 1.28, 1.33, 1.39, 1.39, 1.44, 1.74, 1.96, 1.98, 2.22, 2.48, 2.85, 3.0, 3.19, 3.34, 3.54, 3.6, 3.84, 3.93, 4.08, 4.06, 4.27, 4.6, 4.59, 4.69, 5.03, 4.8, 4.84, 5.42, 5.71, 5.91, 5.98, 6.22, 6.4, 6.66, 6.71, 6.83, 6.96, 7.21, 7.26, 7.51, 7.68, 7.92, 8.12, 7.92, 8.42, 8.44, 8.53, 8.72, 8.87, 9.2, 9.29, 9.3, 9.42, 9.41, 9.02, 9.62, 9.7, 10.53, 10.61, 10.59, 10.78, 10.79, 11.0, 11.09, 11.15, 11.09, 11.28, 11.22, 11.35, 11.37, 11.39, 11.52, 11.66, 11.82, 11.84, 11.85, 11.88, 11.99], "PV2": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.06, 0.06, 0.06, 0.11, 0.12, 0.18, 0.17, 0.23, 0.29, 0.24, 0.3, 0.33, 0.41, 0.46, 0.44, 0.53, 0.64, 0.69, 0.69, 0.74, 0.72, 0.83, 0.97, 1.1, 1.24, 1.29, 1.26, 1.38, 1.41, 1.38, 1.46, 1.67, 1.88, 2.01, 2.08, 2.04, 2.16, 2.11, 2.24, 2.33, 2.28, 2.33, 2.39, 2.49, 2.5, 2.58, 2.75, 2.62, 2.64, 2.95, 3.12, 3.25, 3.25, 3.4, 3.48, 3.61, 3.64, 3.73, 3.8, 3.95, 4.0, 4.1, 4.13, 4.24, 4.29, 4.26, 4.56, 4.58, 4.61, 4.78, 4.86, 5.02, 5.02, 5.08, 5.09, 5.11, 4.86, 5.1, 5.16, 5.62, 5.62, 5.62, 5.73, 5.78, 5.87, 5.99, 5.98, 5.97, 6.1, 6.05, 6.1, 6.09, 6.16, 6.27, 6.33, 6.44, 6.44, 6.47, 6.43, 6.49]}}, "days": [{"date": "2026-11-11", "PV1": {"kwh": 100.0, "p": 14708.7, "v": 557.3, "i": 26.41, "imax": 28.6}, "PV2": {"kwh": 53.11, "p": 7757.2, "v": 559.5, "i": 13.87, "imax": 15.3}}, {"date": "2026-11-12", "PV1": {"kwh": 108.56, "p": 15550.6, "v": 551.7, "i": 28.19, "imax": 30.6}, "PV2": {"kwh": 57.85, "p": 8220.6, "v": 562.6, "i": 14.61, "imax": 15.6}}, {"date": "2026-11-13", "PV1": {"kwh": 108.66, "p": 15432.1, "v": 550.4, "i": 28.06, "imax": 30.8}, "PV2": {"kwh": 58.04, "p": 8082.9, "v": 559.7, "i": 14.45, "imax": 15.5}}, {"date": "2026-11-14", "PV1": {"kwh": 107.05, "p": 15504.6, "v": 545.9, "i": 28.53, "imax": 33.7}, "PV2": {"kwh": 56.56, "p": 8106.6, "v": 555.8, "i": 14.65, "imax": 17.1}}, {"date": "2026-11-15", "PV1": {"kwh": 60.3, "p": 6778.8, "v": 586.0, "i": 11.58, "imax": 24.4}, "PV2": {"kwh": 31.3, "p": 3507.6, "v": 590.6, "i": 5.94, "imax": 13.3}}, {"date": "2026-11-16", "PV1": {"kwh": 89.03, "p": 13109.7, "v": 569.5, "i": 23.05, "imax": 29.1}, "PV2": {"kwh": 46.44, "p": 6863.3, "v": 571.9, "i": 12.01, "imax": 15.0}}, {"date": "2026-11-17", "PV1": {"kwh": 96.46, "p": 14527.8, "v": 550.3, "i": 26.47, "imax": 31.1}, "PV2": {"kwh": 51.0, "p": 7593.9, "v": 558.5, "i": 13.62, "imax": 15.9}}, {"date": "2026-11-18", "PV1": {"kwh": 103.24, "p": 14780.0, "v": 553.3, "i": 26.8, "imax": 29.6}, "PV2": {"kwh": 54.87, "p": 7736.4, "v": 565.1, "i": 13.73, "imax": 15.3}}, {"date": "2026-11-19", "PV1": {"kwh": 101.64, "p": 14340.8, "v": 553.4, "i": 25.92, "imax": 28.2}, "PV2": {"kwh": 53.89, "p": 7490.4, "v": 562.4, "i": 13.32, "imax": 14.4}}, {"date": "2026-11-20", "PV1": {"kwh": 92.25, "p": 14424.7, "v": 551.8, "i": 26.32, "imax": 29.0}, "PV2": {"kwh": 48.5, "p": 7457.1, "v": 556.6, "i": 13.48, "imax": 14.7}}, {"date": "2026-11-21", "PV1": {"kwh": 101.24, "p": 14386.5, "v": 552.9, "i": 26.02, "imax": 28.3}, "PV2": {"kwh": 52.95, "p": 7435.4, "v": 559.8, "i": 13.29, "imax": 14.6}}, {"date": "2026-11-22", "PV1": {"kwh": 94.97, "p": 13595.1, "v": 557.8, "i": 24.38, "imax": 27.3}, "PV2": {"kwh": 49.74, "p": 7084.4, "v": 565.4, "i": 12.53, "imax": 13.9}}, {"date": "2026-11-23", "PV1": {"kwh": 94.4, "p": 14658.4, "v": 543.7, "i": 26.97, "imax": 32.4}, "PV2": {"kwh": 49.81, "p": 7655.3, "v": 554.9, "i": 13.8, "imax": 17.4}}, {"date": "2026-11-24", "PV1": {"kwh": 49.17, "p": 6803.3, "v": 578.8, "i": 11.75, "imax": 33.1}, "PV2": {"kwh": 25.43, "p": 3503.7, "v": 576.3, "i": 6.03, "imax": 16.6}}, {"date": "2026-11-25", "PV1": {"kwh": 56.35, "p": 8643.6, "v": 575.9, "i": 15.17, "imax": 35.8}, "PV2": {"kwh": 28.9, "p": 4447.5, "v": 578.9, "i": 7.78, "imax": 18.3}}, {"date": "2026-11-26", "PV1": {"kwh": 12.16, "p": 101.1, "v": 666.6, "i": 0.15, "imax": 27.7}, "PV2": {"kwh": 6.15, "p": 61.4, "v": 669.4, "i": 0.09, "imax": 14.0}}, {"date": "2026-11-27", "PV1": {"kwh": 69.51, "p": 11761.4, "v": 559.6, "i": 21.18, "imax": 37.5}, "PV2": {"kwh": 35.81, "p": 6046.7, "v": 568.5, "i": 10.7, "imax": 19.3}}, {"date": "2026-11-28", "PV1": {"kwh": 85.48, "p": 12653.7, "v": 559.2, "i": 22.67, "imax": 32.0}, "PV2": {"kwh": 44.78, "p": 6636.3, "v": 564.1, "i": 11.8, "imax": 16.8}}, {"date": "2026-11-29", "PV1": {"kwh": 59.92, "p": 12707.9, "v": 569.7, "i": 22.5, "imax": 32.5}, "PV2": {"kwh": 31.03, "p": 6622.6, "v": 573.9, "i": 11.61, "imax": 16.6}}, {"date": "2026-11-30", "PV1": {"kwh": 111.15, "p": 15676.9, "v": 546.1, "i": 28.71, "imax": 30.9}, "PV2": {"kwh": 58.94, "p": 8175.1, "v": 558.5, "i": 14.64, "imax": 15.9}}, {"date": "2026-12-01", "PV1": {"kwh": 98.92, "p": 15264.8, "v": 549.0, "i": 27.82, "imax": 30.0}, "PV2": {"kwh": 51.74, "p": 7936.0, "v": 561.5, "i": 14.14, "imax": 15.3}}, {"date": "2026-12-02", "PV1": {"kwh": 59.97, "p": 8895.6, "v": 577.8, "i": 15.42, "imax": 38.7}, "PV2": {"kwh": 31.23, "p": 4631.2, "v": 582.7, "i": 7.98, "imax": 19.3}}, {"date": "2026-12-03", "PV1": {"kwh": 100.24, "p": 14573.6, "v": 554.6, "i": 26.42, "imax": 31.1}, "PV2": {"kwh": 52.8, "p": 7586.8, "v": 564.5, "i": 13.5, "imax": 15.7}}, {"date": "2026-12-04", "PV1": {"kwh": 102.04, "p": 14747.7, "v": 550.2, "i": 26.86, "imax": 31.4}, "PV2": {"kwh": 53.73, "p": 7674.7, "v": 559.6, "i": 13.73, "imax": 16.0}}, {"date": "2026-12-05", "PV1": {"kwh": 81.1, "p": 8546.8, "v": 594.9, "i": 15.19, "imax": 29.0}, "PV2": {"kwh": 42.86, "p": 4441.6, "v": 600.5, "i": 7.81, "imax": 15.0}}, {"date": "2026-12-06", "PV1": {"kwh": 85.96, "p": 12057.3, "v": 574.2, "i": 21.07, "imax": 30.0}, "PV2": {"kwh": 45.06, "p": 6263.7, "v": 573.5, "i": 10.95, "imax": 15.5}}, {"date": "2026-12-07", "PV1": {"kwh": 107.33, "p": 15237.5, "v": 546.6, "i": 27.89, "imax": 29.7}, "PV2": {"kwh": 56.86, "p": 7926.7, "v": 558.6, "i": 14.2, "imax": 15.1}}, {"date": "2026-12-08", "PV1": {"kwh": 100.33, "p": 13576.1, "v": 557.2, "i": 24.92, "imax": 30.2}, "PV2": {"kwh": 53.47, "p": 7055.7, "v": 567.7, "i": 12.7, "imax": 15.6}}, {"date": "2026-12-09", "PV1": {"kwh": 92.18, "p": 13849.8, "v": 559.2, "i": 24.88, "imax": 32.6}, "PV2": {"kwh": 48.25, "p": 7196.2, "v": 567.6, "i": 12.71, "imax": 16.4}}, {"date": "2026-12-10", "PV1": {"kwh": 18.87, "p": 0.0, "v": 0.0, "i": 0.0, "imax": 21.2}, "PV2": {"kwh": 10.42, "p": 0.0, "v": 0.0, "i": 0.0, "imax": 11.1}}], "branches": null, "health": {"status": "good", "headline": "Both inputs (PV1, PV2) healthy and in balance.", "items": [], "checked": ["2026-12-07", "2026-12-08", "2026-12-09"], "count": 2}, "panels": {"PV1": {"n": 15, "est": false, "v": 570, "ipeak": 33.7, "p": 2, "est_p": false, "p_how": "config", "total": 30, "vrel": -1.5}, "PV2": {"n": 15, "est": false, "v": 574, "ipeak": 17.4, "p": 2, "est_p": false, "p_how": "config", "total": 30, "vrel": 1.5}, "_meta": {"cap_panels": 60, "sum": 60, "panel_watts": 625.0}}, "panel_watts": 625.0}, "lat": 12.9041819, "lng": 77.5906957, "update": {"text": "\u2600\ufe0f Sumukha Opal - Solar Status\nThursday, 10 Dec 2026\n\nYesterday our rooftop made *136 units* \u2014 right on track \ud83d\udc4d.\n\n\ud83c\udf24\ufe0f *Today's forecast for Bengaluru:* Plenty of sunshine with the odd cloud \u2014 the panels should do well. We expect around *130\u2013170 units*, with about 10.9 hours of sunshine.\n\ud83c\udf21\ufe0f 16\u201329\u00b0C \u00b7 \u2601\ufe0f 69% cloud \u00b7 \ud83c\udf27\ufe0f 0% chance of rain \u00b7 \ud83d\udca7 62% humidity \u00b7 \ud83d\udca8 up to 16 km/h\n\nThis month so far: 1,228 units\nLast month (November): 3,741 units", "date": "2026-12-10"}, "alert_days": 30, "generated": "10 Dec 2026, 09:49 AM", "generated_ts": 1796876346, "tz_offset": 330, "run_times": [467, 827, 1187]};
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmt = (n, d=1) => Number(n).toLocaleString('en-IN', {maximumFractionDigits:d, minimumFractionDigits:0});
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -364,6 +460,187 @@ if (D.alerts){
     if (A.items.length > 15) html += `<div class="sub">…and ${A.items.length - 15} more.</div>`;
   }
   box.innerHTML = html;
+}
+
+// ---------- bills vs generation ----------
+if (D.bills && D.bills.bills && D.bills.bills.length){
+  const BL = D.bills.bills, box = document.getElementById('billsCard'); box.hidden = false;
+  const dmy = iso => iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4);
+  let EST = '';                                    // '≈ ' while showing an estimated (pro-rated) range
+  const AP = () => EST ? '<span class="ap">≈</span>' : '';
+  const U = (n, d=0, exact=false) => n == null ? '–' : (exact ? '' : AP()) + fmt(n, d) + ' <small>units</small>';
+  const R = n => n == null ? '–' : AP() + '₹' + fmt(n, 0);
+  const tile = (k, v) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const sum = (rows, k) => rows.some(r => r[k] != null) ? rows.reduce((a, r) => a + (r[k] || 0), 0) : null;
+
+  // "All bills" = the bills added together
+  function combine(rows){
+    const c = {bill_no:'all', from: rows[0].from, to: rows[rows.length-1].to,
+      days: sum(rows,'days'), meter: sum(rows,'meter'), inv_best: sum(rows,'inv_best'),
+      inv_low: sum(rows,'inv_low'), inv_high: sum(rows,'inv_high'), import: sum(rows,'import'), export: sum(rows,'export'),
+      credit: sum(rows,'credit'), payable: sum(rows,'payable'), fixed: sum(rows,'fixed'), energy: sum(rows,'energy'), other: sum(rows,'other'),
+      missing: rows.flatMap(r => r.missing || [])};
+    if (c.meter && c.inv_best) { c.loss_best = (c.inv_best - c.meter)/c.inv_best*100;
+      c.loss_low = c.inv_low ? (c.inv_low - c.meter)/c.inv_low*100 : null; c.loss_high = (c.inv_high - c.meter)/c.inv_high*100; }
+    if (c.import != null && c.export != null){ c.net = c.export - c.import;
+      if (c.meter){ c.self_use = c.meter - c.export; c.consumption = c.self_use + c.import;
+        c.self_pct = c.self_use/c.meter*100; c.solar_share = c.self_use/c.consumption*100; c.use_per_day = c.consumption/c.days; } }
+    return c;
+  }
+
+  function flowBars(b){
+    // two bars on one scale: the yellow "used directly" part lines up in both
+    const mx = Math.max(b.meter, b.consumption, 1), pc = v => (Math.max(v, 0) / mx * 100).toFixed(2);
+    const seg = (cls, v, txt, short) => `<div class="fseg ${cls}" style="width:${pc(v)}%" title="${fmt(v,0)} ${txt}"><span>${EST}${fmt(v,0)} <i class="lg">${txt}</i><i class="sm">${short || txt}</i></span></div>`;
+    const row = (icon, title, total, segs) => `<div class="frow"><div class="fhead"><b>${icon} ${title}</b><span>${EST}${fmt(total,0)} units</span></div><div class="fbar">${segs}</div></div>`;
+    return `<div class="fbars" role="img" aria-label="Panels made ${fmt(b.meter,0)} units: ${fmt(b.self_use,0)} used here, ${fmt(b.export,0)} sent to grid. Building used ${fmt(b.consumption,0)} units: ${fmt(b.self_use,0)} from panels, ${fmt(b.import,0)} from grid.">
+      ${row('☀️', 'Panels made', b.meter, seg('fs-sun', b.self_use, 'used here') + seg('fs-ex', b.export, 'sent to grid'))}
+      ${row('🏢', 'Building used', b.consumption, seg('fs-sun', b.self_use, 'from panels', 'solar') + seg('fs-gr', b.import, 'from grid'))}
+      <div class="flegend"><span><i class="fs-sun"></i>Solar used directly</span><span><i class="fs-ex"></i>Sent to grid (day)</span><span><i class="fs-gr"></i>Taken from grid (night)</span></div></div>`;
+  }
+
+  function headline(b){
+    const when = mode === 'bill' ? (b.bill_no != null && b.bill_no !== 'all' ? `Bill ${esc(b.bill_no)}` : 'All bills') : 'These dates';
+    if (b.nobill) return `<div class="bsummary"><span class="bs-tag">${when}</span> No bill yet — the panels made <b>${fmt(b.inv_best,0)} units</b> (inverter).</div>`;
+    if (b.net == null) return '';
+    const cr = b.credit ? ` <b>${EST}₹${fmt(b.credit,0)}</b> credited.` : '';
+    const msg = b.net >= 0
+      ? `We sent the grid <b>${EST}${fmt(b.net,0)} more units</b> than we took.${cr}`
+      : `We took <b>${EST}${fmt(-b.net,0)} more units</b> from the grid than we sent.`;
+    const solar = b.solar_share != null ? ` Solar covered <b>${fmt(b.solar_share,0)}%</b> of the building's power directly.` : '';
+    return `<div class="bsummary"><span class="bs-tag">${when}</span> ${msg}${solar}${b.payable != null ? ` Bill paid <b>${EST}₹${fmt(b.payable,0)}</b>.` : ''}</div>`;
+  }
+
+  function render(b){
+    EST = b.approx ? '≈ ' : '';
+    let h = headline(b);
+    h += `<div class="bgroup mf"><div class="gl">Generation check · ${dmy(b.from)} → ${dmy(b.to)} · ${b.days} days</div><div class="btiles">` +
+      tile('Solar — inverter', U(b.inv_best, 0, true)) +
+      tile('Solar — BESCOM meter', U(b.meter)) +
+      tile('Inverter → meter loss', b.loss_best == null ? '–' : AP() + fmt(b.loss_best, 1) + '%') + '</div></div>';
+    h += `<div class="bgroup mf"><div class="gl">Grid account for this period</div><div class="btiles">` +
+      tile('Exported', U(b.export)) + tile('Imported', U(b.import)) +
+      tile(b.net == null || b.net >= 0 ? 'Net export' : 'Net import', U(b.net == null ? null : Math.abs(b.net))) +
+      tile('Solar credit', R(b.credit)) + tile('Bill paid', R(b.payable)) + '</div></div>';
+    if (b.self_use != null && b.consumption != null){
+      h += `<div class="gl flowgl">Where the energy went</div>${flowBars(b)}<ul class="flowtext mf">
+        <li>☀️ <b>The panels made ${fmt(b.meter,0)} units.</b> ${fmt(b.self_use,0)} (${fmt(b.self_pct,0)}%) were used straight away in the building; the other ${fmt(b.export,0)} were sent to the grid when the building didn't need them.</li>
+        <li>🏢 <b>The building used ${fmt(b.consumption,0)} units</b> (${fmt(b.use_per_day,0)} a day). ${fmt(b.self_use,0)} came straight from the panels; ${fmt(b.import,0)} came from the grid, mostly at night.</li>
+        </ul>
+        <div class="netbox" aria-label="Net metering sum">
+          <div class="nb"><div class="k">Sent to grid</div><div class="v">${AP()}${fmt(b.export,0)}</div></div>
+          <div class="op">−</div>
+          <div class="nb"><div class="k">Taken from grid</div><div class="v">${AP()}${fmt(b.import,0)}</div></div>
+          <div class="op">=</div>
+          <div class="nb hl"><div class="k">${b.net >= 0 ? 'Extra sent' : 'Extra taken'}</div><div class="v">${AP()}${fmt(Math.abs(b.net),0)}</div>
+            <div class="s">${b.net >= 0 ? (b.credit != null ? 'paid to you: ' + EST + '₹' + fmt(b.credit,0) : 'credited to you') : 'charged at the normal tariff'}</div></div>
+        </div>
+        <p class="netnote mf">⚡ <b>Net metering works like a bank:</b> units sent to BESCOM in the day are deposited, and cancel out the units taken at night, one for one.
+          ${b.net >= 0 ? 'More was sent than taken, so there were no energy charges, and only the extra is paid to you.' : 'More was taken than sent, so only the extra is charged.'}</p>`;
+    }
+    const notes = [];
+    if (b.loss_best != null){
+      const lo = b.loss_low != null ? Math.min(b.loss_low, b.loss_high) : null, hi = b.loss_low != null ? Math.max(b.loss_low, b.loss_high) : null;
+      const range = lo != null && Math.abs(hi - lo) > 0.2 ? ` (${fmt(lo,1)}–${fmt(hi,1)}%, as meters are read partway through a day)` : '';
+      if (b.loss_best > 4) notes.push(`⚠️ The meter recorded <b>${fmt(b.loss_best,1)}% less</b> than the inverter${range}. Normal cable losses and meter tolerance are about 1–3% — ask your installer to check the AC cable, connections and the solar meter.`);
+      else if (b.loss_best < -1) notes.push(`ℹ️ The meter recorded <b>more</b> than the inverter (${fmt(-b.loss_best,1)}%)${range}. This usually means inverter data is missing for some days.`);
+      else notes.push(`✅ Inverter and BESCOM meter agree: <b>${fmt(b.loss_best,1)}%</b> difference${range} — normal cable losses and meter tolerance (about 1–3%).`);
+    }
+    if (b.approx) notes.push(`≈ Part of a bill falls inside these dates, so its share is estimated: solar and export in proportion to the inverter's generation on those days, import by number of days.`);
+    if (b.unbilled) notes.push(`ℹ️ ${b.unbilled} day(s) in this range aren't on any bill yet — the grid figures and the loss cover only the ${b.billed_days} billed day(s).`);
+    if (b.nobill) notes.push(`ℹ️ No bill covers these dates yet, so only the inverter's generation is known. Add the bill to bills.csv when it arrives.`);
+    if (b.missing && b.missing.length) notes.push(`⚠️ No inverter data for ${b.missing.length} day(s) (${b.missing.slice(0,5).map(dmy).join(', ')}${b.missing.length>5?'…':''}) — the comparison is less reliable.`);
+    if (b.payable != null && b.fixed != null) notes.push(`🧾 The bill is fixed charges ${EST}₹${fmt(b.fixed,0)}${b.energy ? ' + energy charges ' + EST + '₹' + fmt(b.energy,0) : ''}${b.other ? ' + other charges ' + EST + '₹' + fmt(b.other,0) : ''}${b.credit ? ' − solar credit ' + EST + '₹' + fmt(b.credit,0) : ''}. ${b.energy ? 'Energy charges are only for the extra units taken beyond what was sent; fixed charges are still the biggest part.' : 'With no energy charges, fixed charges are the main cost.'}`);
+    if (b.net != null && b.net < 0 && b.energy) notes.push(`💡 Each extra unit taken from the grid cost about <b>₹${fmt(b.energy / -b.net, 2)}</b>, but each extra unit sent earns only <b>₹${fmt(b.rate || 2.93, 2)}</b>. Running heavy loads such as water pumps while the sun is up keeps more solar in the building and the balance on the export side.`);
+    if (b.inv_export != null) notes.push(`📟 The inverter's own grid meter shows ${fmt(b.inv_export,0)} exported / ${fmt(b.inv_import,0)} imported (BESCOM: ${fmt(b.export,0)} / ${fmt(b.import,0)}).`);
+    if (notes.length) h += `<ul class="bnotes mf">${notes.map(n => `<li>${n}</li>`).join('')}</ul>`;
+    return h;
+  }
+
+  // ----- custom date range: inverter exact; bills pro-rated where they only partly overlap
+  const GEN = Object.fromEntries((D.daily || []).map(([d, v]) => [d, +v]));
+  const isoD = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const daysOf = (a, b) => { const out = []; for (let d = new Date(a+'T00:00'); isoD(d) <= b; d.setDate(d.getDate()+1)) out.push(isoD(d)); return out; };
+  function rangeCombine(a, b){
+    const days = daysOf(a, b), inv = days.reduce((t, d) => t + (GEN[d] || 0), 0);
+    const c = {from: a, to: b, days: days.length, inv_best: inv, approx: false, missing: []};
+    let covered = new Set(), invCov = 0, any = false;
+    const f = {meter:0, export:0, import:0, credit:0, payable:0, fixed:0, energy:0, other:0}, has = {};
+    BL.forEach(r => {
+      const bd = daysOf(r.from, isoD(new Date(new Date(r.to+'T00:00').getTime() - 864e5)));   // a bill covers from … to−1
+      const ov = bd.filter(d => d >= a && d <= b); if (!ov.length) return;
+      any = true; ov.forEach(d => covered.add(d));
+      const genOv = ov.reduce((t, d) => t + (GEN[d] || 0), 0); invCov += genOv;
+      const fd = ov.length / bd.length, fg = r.inv_best ? genOv / r.inv_best : fd;
+      if (fd < 0.999) c.approx = true;
+      const add = (k, frac) => { if (r[k] != null) { f[k] += r[k] * frac; has[k] = true; } };
+      add('meter', fg); add('export', fg); add('import', fd);
+      ['credit','payable','fixed','energy','other'].forEach(k => add(k, fd));
+      (r.missing || []).forEach(m => { if (m >= a && m <= b) c.missing.push(m); });
+    });
+    if (!any) { c.nobill = true; return c; }
+    Object.keys(f).forEach(k => c[k] = has[k] ? f[k] : null);
+    c.billed_days = covered.size; c.unbilled = days.length - covered.size;
+    if (c.meter && invCov) c.loss_best = (invCov - c.meter) / invCov * 100;
+    if (c.import != null && c.export != null){ c.net = c.export - c.import;
+      if (c.meter){ c.self_use = c.meter - c.export; c.consumption = c.self_use + c.import;
+        c.self_pct = c.self_use / c.meter * 100; c.solar_share = c.self_use / c.consumption * 100;
+        c.use_per_day = c.consumption / c.billed_days; } }
+    if (c.credit != null && c.net != null && c.net <= 0) c.credit = 0;
+    return c;
+  }
+
+  const opts = BL.map((r, i) => `<option value="${i}">Bill ${esc(r.bill_no || i+1)} · ${dmy(r.from)} → ${dmy(r.to)}</option>`).reverse().join('') +
+    (BL.length > 1 ? `<option value="all">All bills · ${dmy(BL[0].from)} → ${dmy(BL[BL.length-1].to)}</option>` : '');
+  box.innerHTML = `<div class="bhead"><h2>⚡ Generation vs Billing</h2>
+      <div class="bmode" role="tablist"><button data-m="bill" class="on">By bill</button><button data-m="dates">By dates</button></div></div>
+    <div class="bpick" id="bpBill"><select id="billSel" aria-label="Billing period">${opts}</select></div>
+    <div class="bpick" id="bpDates" hidden>
+      <label>From <span class="datebox"><span class="dtext" id="bFromText">dd/mm/yyyy</span><input type="date" id="bFrom" aria-label="From date"></span></label>
+      <label>To <span class="datebox"><span class="dtext" id="bToText">dd/mm/yyyy</span><input type="date" id="bTo" aria-label="To date"></span></label></div>
+    <div id="billBody"></div><div id="billSince"></div><div id="billTrend"></div>`;
+  const sel = document.getElementById('billSel'), bF = document.getElementById('bFrom'), bT = document.getElementById('bTo');
+  const firstD = (D.daily && D.daily.length) ? D.daily[0][0] : BL[0].from, lastD = (D.daily && D.daily.length) ? D.daily[D.daily.length-1][0] : BL[BL.length-1].to;
+  [bF, bT].forEach(el => { el.min = firstD; el.max = lastD; el.onclick = () => { try { el.showPicker(); } catch(e) {} }; });
+  const lb = BL[BL.length-1];
+  bF.value = lb.from < firstD ? firstD : lb.from; bT.value = lastD;
+  let mode = 'bill';
+  const show = () => {
+    let b;
+    if (mode === 'bill') { const v = sel.value; b = v === 'all' ? combine(BL) : BL[+v]; }
+    else {
+      let a = bF.value || firstD, z = bT.value || lastD; if (a > z) [a, z] = [z, a];
+      document.getElementById('bFromText').textContent = dmy(a); document.getElementById('bToText').textContent = dmy(z);
+      b = rangeCombine(a, z);
+    }
+    document.getElementById('billBody').innerHTML = render(b);
+  };
+  document.querySelectorAll('.bmode button').forEach(btn => btn.onclick = () => {
+    mode = btn.dataset.m;
+    document.querySelectorAll('.bmode button').forEach(x => x.classList.toggle('on', x === btn));
+    document.getElementById('bpBill').hidden = mode !== 'bill'; document.getElementById('bpDates').hidden = mode !== 'dates';
+    show();
+  });
+  sel.value = String(BL.length - 1); sel.onchange = show; bF.onchange = show; bT.onchange = show; show();
+  window.addEventListener('themechange', show);
+
+  if (BL.length >= 2){
+    // bill by bill: per-day figures so 30- and 47-day bills compare fairly
+    const pd = (r, k) => r[k] != null && r.days ? fmt(r[k] / r.days, 0) : '–';
+    const rows = BL.map(r => `<tr><td><b>${esc(r.bill_no)}</b><span class="tsub">${dmy(r.from).slice(0,5)}→${dmy(r.to).slice(0,5)}</span></td>
+      <td>${pd(r,'meter')}</td><td>${pd(r,'consumption')}</td>
+      <td class="${r.net == null ? '' : r.net >= 0 ? 'pos' : 'neg'}">${r.net == null ? '–' : (r.net >= 0 ? '+' : '−') + fmt(Math.abs(r.net),0)}</td>
+      <td>${r.payable == null ? '–' : '₹' + fmt(r.payable,0)}</td></tr>`).reverse().join('');
+    document.getElementById('billTrend').innerHTML = `<div class="gl trendgl">Bill by bill</div><div class="trendwrap"><table class="trend">
+      <thead><tr><th>Bill</th><th>Solar<br>/day</th><th>Used<br>/day</th><th>Net<br>units</th><th>Paid</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="tnote">Net: <span class="pos">+ sent more than taken</span> · <span class="neg">− took more than sent</span></p>`;
+  }
+
+  const S = D.bills.since;
+  if (S) document.getElementById('billSince').innerHTML = `<div class="since"><b>Since the last reading (${dmy(S.from)}, ${S.days} days):</b> the inverter shows <b>${fmt(S.inverter,0)} units</b>. ` +
+    `At the last bill's usage pattern that's roughly <b>${fmt(S.export,0)} exported</b> and <b>${fmt(S.import,0)} imported</b> — ` +
+    (S.net >= 0 ? `about <b>${fmt(S.net,0)} units net export</b> so far` : `about <b>${fmt(-S.net,0)} units net import</b> so far`) +
+    (S.rate && S.net > 0 ? ` (≈ ₹${fmt(S.net*S.rate,0)} credit)` : '') + `. An estimate — the next bill gives the real figures.</div>`;
 }
 
 // facts
@@ -552,7 +829,35 @@ sel.onchange = () => {
   document.documentElement.dataset.palette = sel.value;
   try { localStorage.setItem('solarTheme', sel.value); } catch(e) {}
   draw();
+  window.dispatchEvent(new Event('themechange'));
 };
+
+// ---- phone: jump links + fold long sections (desktop shows everything as before)
+(function(){
+  const fold = (sec, more, onlyMarked) => {      // onlyMarked: hide just the .mf parts
+    if (!sec || sec.hidden || sec.querySelector(':scope > .foldbtn')) return;
+    sec.classList.add('folded'); if (!onlyMarked) sec.classList.add('mobfold');
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'foldbtn';
+    const label = () => btn.textContent = sec.classList.contains('folded') ? more + ' ▾' : 'Show less ▴';
+    btn.onclick = () => { sec.classList.toggle('folded'); label(); if (sec.classList.contains('folded')) sec.scrollIntoView({block:'start'}); };
+    label(); sec.appendChild(btn);
+  };
+  try {
+    fold(document.getElementById('update'), 'Show the message');
+    fold(document.getElementById('billsCard'), 'Show all figures & notes', true);
+    fold(document.getElementById('health'), 'Show panel details');
+    fold(document.getElementById('alertsCard'), 'Show alerts');
+    const links = [['secToday','Today'],['secCharts','Charts'],['billsCard','Bill'],['health','Panels'],['alertsCard','Alerts']]
+      .filter(([id]) => { const el = document.getElementById(id); return el && !el.hidden; });
+    const nav = document.getElementById('jump');
+    nav.innerHTML = links.map(([id, t]) => `<a href="#${id}" data-id="${id}">${t}</a>`).join('');
+    if ('IntersectionObserver' in window){
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting)
+        nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.id === e.target.id)); }), {rootMargin:'-70px 0px -60% 0px'});
+      links.forEach(([id]) => io.observe(document.getElementById(id)));
+    }
+  } catch(e) { console.warn('mobile layout', e); }
+})();
 draw();
 </script>
 </body>
