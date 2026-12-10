@@ -2419,7 +2419,16 @@ def load_bills(path):
     """Read bills.csv (dates DD/MM/YYYY; kWh and Rs as printed on the bill). Bad rows are skipped."""
     p = Path(path)
     if not p.exists():
-        return []
+        # also look in the usual places, so an older workflow without BILLS_CSV still finds it
+        for alt in (Path("data") / "bills.csv", Path(__file__).resolve().parent / "data" / "bills.csv",
+                    Path(__file__).resolve().parent / "bills.csv"):
+            if alt.exists():
+                p = alt
+                break
+        else:
+            print(f"  No bills file found ({path}) — the Generation vs Billing section is hidden")
+            return []
+    print(f"  Reading bills from {p}")
     bills = []
     with p.open(newline="", encoding="utf-8-sig") as f:
         for n, raw in enumerate(csv.DictReader(f), start=2):
