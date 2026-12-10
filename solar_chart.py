@@ -159,6 +159,7 @@ FORECAST_JSON = "forecast_log.json"      # forecast vs actual, to sharpen "expec
 ALERTS_JSON = "inverter_alerts.json"      # the inverter's own fault/warning log (all of it)
 ALERT_DAYS = 30                           # how far back the dashboard lists inverter alerts
 UPDATE_TXT = "resident_update.txt"        # the latest resident message, ready to copy
+BILLS_CSV = "bills.csv"                   # your electricity bills (see README) for "Bills vs generation"
 OUTPUT_HTML = "solar_dashboard.html"
 REFRESH_LAST_DAYS = 3       # re-fetch these recent days each run (late data)
 OPEN_IN_BROWSER = True
@@ -178,7 +179,7 @@ def _apply_env_overrides():
                  "HISTORY_CSV", "STRINGS_JSON", "ALERT_STATE", "OUTPUT_HTML", "DASHBOARD_PASSWORD",
                  "COMMUNITY_NAME", "UPDATE_TITLE", "DASHBOARD_URL", "RESIDENT_TELEGRAM_CHAT",
                  "FORECAST_JSON", "UPDATE_TXT",
-                 "ALERTS_JSON", "FRAMES_DIR"):
+                 "ALERTS_JSON", "FRAMES_DIR", "BILLS_CSV"):
         if os.environ.get(name):
             g[name] = os.environ[name]
     for name in ("PANEL_VOLTS_HOT", "PANEL_WATTS"):
@@ -1064,6 +1065,7 @@ def collect_real():
         "name": DISPLAY_NAME or ("My Solar" if MASK_IDS else st.get("name")) or "My Solar",
         "capacity": num(st.get("installedCapacity")),
         "daily": [[k, num(v["generation"])] for k, v in sorted(hist.items())],
+        "grid": {k: (num(v.get("bought")), num(v.get("exported"))) for k, v in hist.items()},
         "curve": curve,
         "strings": strings,
         "lat": num(st.get("locationLat")) or None,
@@ -1324,6 +1326,13 @@ def collect_demo():
          "reason": "Grid power cut — the inverter stops for safety.", "solution": "Restarts automatically when power returns."},
     ]}
     strings["health"] = merge_alerts_into_health(strings.get("health"), alerts)
+    by = dict((d_, v) for d_, v in daily)
+    frm, to = today - timedelta(days=62), today - timedelta(days=15)
+    inv = sum(by.get((frm + timedelta(days=k)).isoformat(), 0) for k in range((to - frm).days))
+    meter = round(inv * 0.982, 2); exp_ = round(meter * 0.57, 2); imp_ = round(meter * 0.9 - (meter - exp_), 2)
+    globals()["_DEMO_BILLS"] = [{"from": frm, "to": to, "import": imp_, "export": exp_, "meter": meter,
+                                 "rate": 2.93, "credit": None, "fixed": 1100.0, "other": 0.0,
+                                 "payable": round(1100 - (exp_ - imp_) * 2.93, 2), "notes": "demo bill"}]
     return {"name": "Demo Rooftop (5 kW)", "capacity": cap, "daily": daily,
             "curve": flat, "strings": strings, "alerts": alerts}
 
@@ -1580,6 +1589,70 @@ th{color:var(--muted);font-weight:700}
 .fact{display:flex;gap:10px;align-items:flex-start}
 .fact .e{font-size:1.4rem;line-height:1}
 .alertsbox{margin-bottom:14px}
+.billsbox{margin-bottom:14px}
+.billsbox h2{margin-bottom:2px}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.bmode{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bmode button{font:inherit;font-size:.85rem;font-weight:700;border:0;background:transparent;color:var(--muted);padding:6px 12px;cursor:pointer}
+.bmode button.on{background:var(--sun);color:var(--on-accent)}
+.bpick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:.88rem;font-weight:700;color:var(--muted)}
+.bpick[hidden]{display:none}
+.btiles .v{white-space:nowrap}
+.btiles .v .ap{font-size:.7em;color:var(--muted);margin-right:2px}
+.bpick select, .bhead select{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;max-width:100%}
+.bgroup{margin-top:14px}
+.bgroup .gl, .billsbox .flowgl{color:var(--muted);font-size:.85rem;font-weight:700;margin-bottom:6px}
+.btiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.btiles > div{border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0;background:var(--card)}
+.bsummary{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:var(--sun-soft);border:1px solid var(--sun);font-size:1.02rem;line-height:1.45;color:var(--ink)}
+.bsummary .bs-tag{display:inline-block;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:var(--sun);color:var(--on-accent);border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:2px}
+.billsbox .flowgl{margin-top:18px;margin-bottom:0}
+.billsbox .trendgl{color:var(--muted);font-size:.85rem;font-weight:700;margin:18px 0 6px}
+.trendwrap{overflow-x:auto}
+.trend{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.trend th{font-size:.78rem;color:var(--muted);font-weight:700;text-align:right;padding:4px 8px;border-bottom:1px solid var(--line);line-height:1.2}
+.trend td{text-align:right;padding:8px;border-bottom:1px dashed var(--line);font-weight:700;color:var(--ink);white-space:nowrap}
+.trend th:first-child,.trend td:first-child{text-align:left}
+.trend .tsub{display:block;font-size:.75rem;color:var(--muted);font-weight:600}
+.trend .pos,.tnote .pos{color:#2e9d57}.trend .neg,.tnote .neg{color:#d9534f}
+.tnote{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+@media (max-width:640px){ .trend th,.trend td{padding:7px 4px} .trend td{font-size:.9rem} .trend .tsub{font-size:.7rem} }
+.fseg .sm{display:none}
+.fbars{margin-top:8px}
+.frow{margin-top:12px}
+.fhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.fhead b{font-size:1.05rem;color:var(--ink)}
+.fhead span{font-weight:800;color:var(--muted);white-space:nowrap}
+.fbar{display:flex;gap:3px;height:38px}
+.fseg{min-width:0;overflow:hidden;display:flex;align-items:center;color:#fff;font-weight:800;font-size:.95rem;white-space:nowrap}
+.fseg span{padding:0 12px;overflow:hidden;text-overflow:ellipsis}
+.fseg i{font-style:normal}
+.fseg:first-child{border-radius:10px 0 0 10px}
+.fseg:last-child{border-radius:0 10px 10px 0}
+.fs-sun{background:#f5a50a}.fs-ex{background:#ec6a36}.fs-gr{background:#2a78d6}
+.flegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.88rem;color:var(--muted)}
+.flegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:640px){ .fseg .lg{display:none} .fseg .sm{display:inline} .fbar{height:34px} .fseg{font-size:.82rem} .fseg span{padding:0 8px} .bsummary{font-size:.95rem} }
+.flowtext{margin:10px 0 0;padding:0;list-style:none}
+.flowtext li{padding:6px 0;border-top:1px dashed var(--line)}
+.netbox{display:flex;align-items:stretch;gap:8px;margin-top:14px;flex-wrap:wrap}
+.netbox .nb{flex:1 1 140px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);min-width:0}
+.netbox .nb .v{white-space:nowrap}
+.netbox .nb.hl{border-color:var(--sun);background:var(--sun-soft)}
+.netbox .nb .s{font-size:.85rem;font-weight:700;color:var(--ink);margin-top:2px}
+.netbox .op{align-self:center;font-size:1.6rem;font-weight:800;color:var(--muted)}
+.netnote{margin:8px 0 0;font-size:.92rem}
+@media (max-width:640px){
+  .netbox{flex-wrap:nowrap;gap:4px}
+  .netbox .nb{flex:1 1 0;padding:8px 8px}
+  .netbox .nb .k{font-size:.72rem}
+  .netbox .nb .v{font-size:1.15rem}
+  .netbox .nb .s{font-size:.72rem}
+  .netbox .op{font-size:1.1rem}
+}
+.bnotes{margin:10px 0 0;padding:0;list-style:none}
+.bnotes li{padding:6px 0;border-top:1px dashed var(--line)}
+.since{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .alertsbox h2{margin-bottom:4px}
 .alist{list-style:none;margin:10px 0 0;padding:0}
 .alist li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
@@ -1594,6 +1667,35 @@ th{color:var(--muted);font-weight:700}
 .ubtn{font:inherit;font-weight:800;font-size:.9rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
 .ubtn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
 footer{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
+/* ---- phone layout: jump links, two-up tiles, folded details (desktop unchanged) */
+.jump,.foldbtn{display:none}
+@media (max-width:640px){
+  .jump{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;z-index:20;margin:0 -12px 12px;padding:8px 12px;
+    background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{flex:none;font-weight:800;font-size:.85rem;color:var(--ink);text-decoration:none;border:1px solid var(--line);
+    background:var(--card);border-radius:999px;padding:8px 14px;min-height:36px}
+  .jump a.on{background:var(--sun);border-color:var(--sun);color:var(--on-accent)}
+  .wrap > section{scroll-margin-top:62px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .grid .card{padding:10px 10px}
+  .grid .card .k{font-size:.75rem}
+  .grid .card .v{font-size:1.15rem;white-space:nowrap}
+  .grid .card .v small{display:block;font-size:.72rem}
+  .btiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .btiles > div{padding:10px 12px}
+  .btiles > div:last-child:nth-child(odd){grid-column:1 / -1}
+  .btiles .k{font-size:.78rem}
+  .btiles .v{font-size:1.2rem}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fact{flex-direction:column;gap:4px;font-size:.88rem}
+  .tabs button,.bmode button{min-height:40px}
+  .bhead .bmode{width:100%} .bmode button{flex:1}
+  .foldbtn{display:block;width:100%;margin-top:12px;font:inherit;font-weight:800;font-size:.9rem;color:var(--ink);
+    background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+  .mobfold.folded > :not(:first-child):not(.keep):not(.foldbtn){display:none}
+  .billsbox.folded .mf{display:none}
+}
 </style>
 </head>
 <body>
@@ -1604,8 +1706,9 @@ footer{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
     <div><h1 id="name">My Solar</h1><div class="sub" id="updated"></div></div>
     <label class="themepick">Theme <select id="themeSel">__THEMEOPTS__</select></label>
   </header>
+  <nav class="jump" id="jump" aria-label="Jump to section"></nav>
 
-  <section class="hero">
+  <section class="hero" id="secToday">
     <div class="label">Today so far</div>
     <div class="big" id="today">0 <small>units</small></div>
     <div class="note" id="todayNote"></div>
@@ -1614,19 +1717,19 @@ footer{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
   <section class="card update" id="update" hidden>
     <div class="k">Morning update for residents</div>
     <pre id="updateText"></pre>
-    <div class="ubtns">
+    <div class="ubtns keep">
       <a class="ubtn wa" id="waShare" target="_blank" rel="noopener">Share on WhatsApp</a>
       <button class="ubtn" id="copyUpdate" type="button">Copy text</button>
     </div>
   </section>
 
-  <section class="grid">
+  <section class="grid" id="secTotals">
     <div class="card"><div class="k">This month</div><div class="v" id="month">–</div></div>
     <div class="card"><div class="k">This year</div><div class="v" id="year">–</div></div>
     <div class="card"><div class="k">All time</div><div class="v" id="all">–</div></div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="secCharts">
     <div class="tabs" role="tablist">
       <button data-v="today" class="on">Today</button>
       <button data-v="days">Last 30 days</button>
@@ -1656,6 +1759,8 @@ footer{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
   </section>
 
   <section class="facts" id="facts"></section>
+
+  <section class="card billsbox" id="billsCard" hidden></section>
 
   <section class="card health" id="health" hidden></section>
 
@@ -1840,6 +1945,187 @@ if (D.alerts){
     if (A.items.length > 15) html += `<div class="sub">…and ${A.items.length - 15} more.</div>`;
   }
   box.innerHTML = html;
+}
+
+// ---------- bills vs generation ----------
+if (D.bills && D.bills.bills && D.bills.bills.length){
+  const BL = D.bills.bills, box = document.getElementById('billsCard'); box.hidden = false;
+  const dmy = iso => iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4);
+  let EST = '';                                    // '≈ ' while showing an estimated (pro-rated) range
+  const AP = () => EST ? '<span class="ap">≈</span>' : '';
+  const U = (n, d=0, exact=false) => n == null ? '–' : (exact ? '' : AP()) + fmt(n, d) + ' <small>units</small>';
+  const R = n => n == null ? '–' : AP() + '₹' + fmt(n, 0);
+  const tile = (k, v) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const sum = (rows, k) => rows.some(r => r[k] != null) ? rows.reduce((a, r) => a + (r[k] || 0), 0) : null;
+
+  // "All bills" = the bills added together
+  function combine(rows){
+    const c = {bill_no:'all', from: rows[0].from, to: rows[rows.length-1].to,
+      days: sum(rows,'days'), meter: sum(rows,'meter'), inv_best: sum(rows,'inv_best'),
+      inv_low: sum(rows,'inv_low'), inv_high: sum(rows,'inv_high'), import: sum(rows,'import'), export: sum(rows,'export'),
+      credit: sum(rows,'credit'), payable: sum(rows,'payable'), fixed: sum(rows,'fixed'), energy: sum(rows,'energy'), other: sum(rows,'other'),
+      missing: rows.flatMap(r => r.missing || [])};
+    if (c.meter && c.inv_best) { c.loss_best = (c.inv_best - c.meter)/c.inv_best*100;
+      c.loss_low = c.inv_low ? (c.inv_low - c.meter)/c.inv_low*100 : null; c.loss_high = (c.inv_high - c.meter)/c.inv_high*100; }
+    if (c.import != null && c.export != null){ c.net = c.export - c.import;
+      if (c.meter){ c.self_use = c.meter - c.export; c.consumption = c.self_use + c.import;
+        c.self_pct = c.self_use/c.meter*100; c.solar_share = c.self_use/c.consumption*100; c.use_per_day = c.consumption/c.days; } }
+    return c;
+  }
+
+  function flowBars(b){
+    // two bars on one scale: the yellow "used directly" part lines up in both
+    const mx = Math.max(b.meter, b.consumption, 1), pc = v => (Math.max(v, 0) / mx * 100).toFixed(2);
+    const seg = (cls, v, txt, short) => `<div class="fseg ${cls}" style="width:${pc(v)}%" title="${fmt(v,0)} ${txt}"><span>${EST}${fmt(v,0)} <i class="lg">${txt}</i><i class="sm">${short || txt}</i></span></div>`;
+    const row = (icon, title, total, segs) => `<div class="frow"><div class="fhead"><b>${icon} ${title}</b><span>${EST}${fmt(total,0)} units</span></div><div class="fbar">${segs}</div></div>`;
+    return `<div class="fbars" role="img" aria-label="Panels made ${fmt(b.meter,0)} units: ${fmt(b.self_use,0)} used here, ${fmt(b.export,0)} sent to grid. Building used ${fmt(b.consumption,0)} units: ${fmt(b.self_use,0)} from panels, ${fmt(b.import,0)} from grid.">
+      ${row('☀️', 'Panels made', b.meter, seg('fs-sun', b.self_use, 'used here') + seg('fs-ex', b.export, 'sent to grid'))}
+      ${row('🏢', 'Building used', b.consumption, seg('fs-sun', b.self_use, 'from panels', 'solar') + seg('fs-gr', b.import, 'from grid'))}
+      <div class="flegend"><span><i class="fs-sun"></i>Solar used directly</span><span><i class="fs-ex"></i>Sent to grid (day)</span><span><i class="fs-gr"></i>Taken from grid (night)</span></div></div>`;
+  }
+
+  function headline(b){
+    const when = mode === 'bill' ? (b.bill_no != null && b.bill_no !== 'all' ? `Bill ${esc(b.bill_no)}` : 'All bills') : 'These dates';
+    if (b.nobill) return `<div class="bsummary"><span class="bs-tag">${when}</span> No bill yet — the panels made <b>${fmt(b.inv_best,0)} units</b> (inverter).</div>`;
+    if (b.net == null) return '';
+    const cr = b.credit ? ` <b>${EST}₹${fmt(b.credit,0)}</b> credited.` : '';
+    const msg = b.net >= 0
+      ? `We sent the grid <b>${EST}${fmt(b.net,0)} more units</b> than we took.${cr}`
+      : `We took <b>${EST}${fmt(-b.net,0)} more units</b> from the grid than we sent.`;
+    const solar = b.solar_share != null ? ` Solar covered <b>${fmt(b.solar_share,0)}%</b> of the building's power directly.` : '';
+    return `<div class="bsummary"><span class="bs-tag">${when}</span> ${msg}${solar}${b.payable != null ? ` Bill paid <b>${EST}₹${fmt(b.payable,0)}</b>.` : ''}</div>`;
+  }
+
+  function render(b){
+    EST = b.approx ? '≈ ' : '';
+    let h = headline(b);
+    h += `<div class="bgroup mf"><div class="gl">Generation check · ${dmy(b.from)} → ${dmy(b.to)} · ${b.days} days</div><div class="btiles">` +
+      tile('Solar — inverter', U(b.inv_best, 0, true)) +
+      tile('Solar — BESCOM meter', U(b.meter)) +
+      tile('Inverter → meter loss', b.loss_best == null ? '–' : AP() + fmt(b.loss_best, 1) + '%') + '</div></div>';
+    h += `<div class="bgroup mf"><div class="gl">Grid account for this period</div><div class="btiles">` +
+      tile('Exported', U(b.export)) + tile('Imported', U(b.import)) +
+      tile(b.net == null || b.net >= 0 ? 'Net export' : 'Net import', U(b.net == null ? null : Math.abs(b.net))) +
+      tile('Solar credit', R(b.credit)) + tile('Bill paid', R(b.payable)) + '</div></div>';
+    if (b.self_use != null && b.consumption != null){
+      h += `<div class="gl flowgl">Where the energy went</div>${flowBars(b)}<ul class="flowtext mf">
+        <li>☀️ <b>The panels made ${fmt(b.meter,0)} units.</b> ${fmt(b.self_use,0)} (${fmt(b.self_pct,0)}%) were used straight away in the building; the other ${fmt(b.export,0)} were sent to the grid when the building didn't need them.</li>
+        <li>🏢 <b>The building used ${fmt(b.consumption,0)} units</b> (${fmt(b.use_per_day,0)} a day). ${fmt(b.self_use,0)} came straight from the panels; ${fmt(b.import,0)} came from the grid, mostly at night.</li>
+        </ul>
+        <div class="netbox" aria-label="Net metering sum">
+          <div class="nb"><div class="k">Sent to grid</div><div class="v">${AP()}${fmt(b.export,0)}</div></div>
+          <div class="op">−</div>
+          <div class="nb"><div class="k">Taken from grid</div><div class="v">${AP()}${fmt(b.import,0)}</div></div>
+          <div class="op">=</div>
+          <div class="nb hl"><div class="k">${b.net >= 0 ? 'Extra sent' : 'Extra taken'}</div><div class="v">${AP()}${fmt(Math.abs(b.net),0)}</div>
+            <div class="s">${b.net >= 0 ? (b.credit != null ? 'paid to you: ' + EST + '₹' + fmt(b.credit,0) : 'credited to you') : 'charged at the normal tariff'}</div></div>
+        </div>
+        <p class="netnote mf">⚡ <b>Net metering works like a bank:</b> units sent to BESCOM in the day are deposited, and cancel out the units taken at night, one for one.
+          ${b.net >= 0 ? 'More was sent than taken, so there were no energy charges, and only the extra is paid to you.' : 'More was taken than sent, so only the extra is charged.'}</p>`;
+    }
+    const notes = [];
+    if (b.loss_best != null){
+      const lo = b.loss_low != null ? Math.min(b.loss_low, b.loss_high) : null, hi = b.loss_low != null ? Math.max(b.loss_low, b.loss_high) : null;
+      const range = lo != null && Math.abs(hi - lo) > 0.2 ? ` (${fmt(lo,1)}–${fmt(hi,1)}%, as meters are read partway through a day)` : '';
+      if (b.loss_best > 4) notes.push(`⚠️ The meter recorded <b>${fmt(b.loss_best,1)}% less</b> than the inverter${range}. Normal cable losses and meter tolerance are about 1–3% — ask your installer to check the AC cable, connections and the solar meter.`);
+      else if (b.loss_best < -1) notes.push(`ℹ️ The meter recorded <b>more</b> than the inverter (${fmt(-b.loss_best,1)}%)${range}. This usually means inverter data is missing for some days.`);
+      else notes.push(`✅ Inverter and BESCOM meter agree: <b>${fmt(b.loss_best,1)}%</b> difference${range} — normal cable losses and meter tolerance (about 1–3%).`);
+    }
+    if (b.approx) notes.push(`≈ Part of a bill falls inside these dates, so its share is estimated: solar and export in proportion to the inverter's generation on those days, import by number of days.`);
+    if (b.unbilled) notes.push(`ℹ️ ${b.unbilled} day(s) in this range aren't on any bill yet — the grid figures and the loss cover only the ${b.billed_days} billed day(s).`);
+    if (b.nobill) notes.push(`ℹ️ No bill covers these dates yet, so only the inverter's generation is known. Add the bill to bills.csv when it arrives.`);
+    if (b.missing && b.missing.length) notes.push(`⚠️ No inverter data for ${b.missing.length} day(s) (${b.missing.slice(0,5).map(dmy).join(', ')}${b.missing.length>5?'…':''}) — the comparison is less reliable.`);
+    if (b.payable != null && b.fixed != null) notes.push(`🧾 The bill is fixed charges ${EST}₹${fmt(b.fixed,0)}${b.energy ? ' + energy charges ' + EST + '₹' + fmt(b.energy,0) : ''}${b.other ? ' + other charges ' + EST + '₹' + fmt(b.other,0) : ''}${b.credit ? ' − solar credit ' + EST + '₹' + fmt(b.credit,0) : ''}. ${b.energy ? 'Energy charges are only for the extra units taken beyond what was sent; fixed charges are still the biggest part.' : 'With no energy charges, fixed charges are the main cost.'}`);
+    if (b.net != null && b.net < 0 && b.energy) notes.push(`💡 Each extra unit taken from the grid cost about <b>₹${fmt(b.energy / -b.net, 2)}</b>, but each extra unit sent earns only <b>₹${fmt(b.rate || 2.93, 2)}</b>. Running heavy loads such as water pumps while the sun is up keeps more solar in the building and the balance on the export side.`);
+    if (b.inv_export != null) notes.push(`📟 The inverter's own grid meter shows ${fmt(b.inv_export,0)} exported / ${fmt(b.inv_import,0)} imported (BESCOM: ${fmt(b.export,0)} / ${fmt(b.import,0)}).`);
+    if (notes.length) h += `<ul class="bnotes mf">${notes.map(n => `<li>${n}</li>`).join('')}</ul>`;
+    return h;
+  }
+
+  // ----- custom date range: inverter exact; bills pro-rated where they only partly overlap
+  const GEN = Object.fromEntries((D.daily || []).map(([d, v]) => [d, +v]));
+  const isoD = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const daysOf = (a, b) => { const out = []; for (let d = new Date(a+'T00:00'); isoD(d) <= b; d.setDate(d.getDate()+1)) out.push(isoD(d)); return out; };
+  function rangeCombine(a, b){
+    const days = daysOf(a, b), inv = days.reduce((t, d) => t + (GEN[d] || 0), 0);
+    const c = {from: a, to: b, days: days.length, inv_best: inv, approx: false, missing: []};
+    let covered = new Set(), invCov = 0, any = false;
+    const f = {meter:0, export:0, import:0, credit:0, payable:0, fixed:0, energy:0, other:0}, has = {};
+    BL.forEach(r => {
+      const bd = daysOf(r.from, isoD(new Date(new Date(r.to+'T00:00').getTime() - 864e5)));   // a bill covers from … to−1
+      const ov = bd.filter(d => d >= a && d <= b); if (!ov.length) return;
+      any = true; ov.forEach(d => covered.add(d));
+      const genOv = ov.reduce((t, d) => t + (GEN[d] || 0), 0); invCov += genOv;
+      const fd = ov.length / bd.length, fg = r.inv_best ? genOv / r.inv_best : fd;
+      if (fd < 0.999) c.approx = true;
+      const add = (k, frac) => { if (r[k] != null) { f[k] += r[k] * frac; has[k] = true; } };
+      add('meter', fg); add('export', fg); add('import', fd);
+      ['credit','payable','fixed','energy','other'].forEach(k => add(k, fd));
+      (r.missing || []).forEach(m => { if (m >= a && m <= b) c.missing.push(m); });
+    });
+    if (!any) { c.nobill = true; return c; }
+    Object.keys(f).forEach(k => c[k] = has[k] ? f[k] : null);
+    c.billed_days = covered.size; c.unbilled = days.length - covered.size;
+    if (c.meter && invCov) c.loss_best = (invCov - c.meter) / invCov * 100;
+    if (c.import != null && c.export != null){ c.net = c.export - c.import;
+      if (c.meter){ c.self_use = c.meter - c.export; c.consumption = c.self_use + c.import;
+        c.self_pct = c.self_use / c.meter * 100; c.solar_share = c.self_use / c.consumption * 100;
+        c.use_per_day = c.consumption / c.billed_days; } }
+    if (c.credit != null && c.net != null && c.net <= 0) c.credit = 0;
+    return c;
+  }
+
+  const opts = BL.map((r, i) => `<option value="${i}">Bill ${esc(r.bill_no || i+1)} · ${dmy(r.from)} → ${dmy(r.to)}</option>`).reverse().join('') +
+    (BL.length > 1 ? `<option value="all">All bills · ${dmy(BL[0].from)} → ${dmy(BL[BL.length-1].to)}</option>` : '');
+  box.innerHTML = `<div class="bhead"><h2>⚡ Generation vs Billing</h2>
+      <div class="bmode" role="tablist"><button data-m="bill" class="on">By bill</button><button data-m="dates">By dates</button></div></div>
+    <div class="bpick" id="bpBill"><select id="billSel" aria-label="Billing period">${opts}</select></div>
+    <div class="bpick" id="bpDates" hidden>
+      <label>From <span class="datebox"><span class="dtext" id="bFromText">dd/mm/yyyy</span><input type="date" id="bFrom" aria-label="From date"></span></label>
+      <label>To <span class="datebox"><span class="dtext" id="bToText">dd/mm/yyyy</span><input type="date" id="bTo" aria-label="To date"></span></label></div>
+    <div id="billBody"></div><div id="billSince"></div><div id="billTrend"></div>`;
+  const sel = document.getElementById('billSel'), bF = document.getElementById('bFrom'), bT = document.getElementById('bTo');
+  const firstD = (D.daily && D.daily.length) ? D.daily[0][0] : BL[0].from, lastD = (D.daily && D.daily.length) ? D.daily[D.daily.length-1][0] : BL[BL.length-1].to;
+  [bF, bT].forEach(el => { el.min = firstD; el.max = lastD; el.onclick = () => { try { el.showPicker(); } catch(e) {} }; });
+  const lb = BL[BL.length-1];
+  bF.value = lb.from < firstD ? firstD : lb.from; bT.value = lastD;
+  let mode = 'bill';
+  const show = () => {
+    let b;
+    if (mode === 'bill') { const v = sel.value; b = v === 'all' ? combine(BL) : BL[+v]; }
+    else {
+      let a = bF.value || firstD, z = bT.value || lastD; if (a > z) [a, z] = [z, a];
+      document.getElementById('bFromText').textContent = dmy(a); document.getElementById('bToText').textContent = dmy(z);
+      b = rangeCombine(a, z);
+    }
+    document.getElementById('billBody').innerHTML = render(b);
+  };
+  document.querySelectorAll('.bmode button').forEach(btn => btn.onclick = () => {
+    mode = btn.dataset.m;
+    document.querySelectorAll('.bmode button').forEach(x => x.classList.toggle('on', x === btn));
+    document.getElementById('bpBill').hidden = mode !== 'bill'; document.getElementById('bpDates').hidden = mode !== 'dates';
+    show();
+  });
+  sel.value = String(BL.length - 1); sel.onchange = show; bF.onchange = show; bT.onchange = show; show();
+  window.addEventListener('themechange', show);
+
+  if (BL.length >= 2){
+    // bill by bill: per-day figures so 30- and 47-day bills compare fairly
+    const pd = (r, k) => r[k] != null && r.days ? fmt(r[k] / r.days, 0) : '–';
+    const rows = BL.map(r => `<tr><td><b>${esc(r.bill_no)}</b><span class="tsub">${dmy(r.from).slice(0,5)}→${dmy(r.to).slice(0,5)}</span></td>
+      <td>${pd(r,'meter')}</td><td>${pd(r,'consumption')}</td>
+      <td class="${r.net == null ? '' : r.net >= 0 ? 'pos' : 'neg'}">${r.net == null ? '–' : (r.net >= 0 ? '+' : '−') + fmt(Math.abs(r.net),0)}</td>
+      <td>${r.payable == null ? '–' : '₹' + fmt(r.payable,0)}</td></tr>`).reverse().join('');
+    document.getElementById('billTrend').innerHTML = `<div class="gl trendgl">Bill by bill</div><div class="trendwrap"><table class="trend">
+      <thead><tr><th>Bill</th><th>Solar<br>/day</th><th>Used<br>/day</th><th>Net<br>units</th><th>Paid</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="tnote">Net: <span class="pos">+ sent more than taken</span> · <span class="neg">− took more than sent</span></p>`;
+  }
+
+  const S = D.bills.since;
+  if (S) document.getElementById('billSince').innerHTML = `<div class="since"><b>Since the last reading (${dmy(S.from)}, ${S.days} days):</b> the inverter shows <b>${fmt(S.inverter,0)} units</b>. ` +
+    `At the last bill's usage pattern that's roughly <b>${fmt(S.export,0)} exported</b> and <b>${fmt(S.import,0)} imported</b> — ` +
+    (S.net >= 0 ? `about <b>${fmt(S.net,0)} units net export</b> so far` : `about <b>${fmt(-S.net,0)} units net import</b> so far`) +
+    (S.rate && S.net > 0 ? ` (≈ ₹${fmt(S.net*S.rate,0)} credit)` : '') + `. An estimate — the next bill gives the real figures.</div>`;
 }
 
 // facts
@@ -2028,7 +2314,35 @@ sel.onchange = () => {
   document.documentElement.dataset.palette = sel.value;
   try { localStorage.setItem('solarTheme', sel.value); } catch(e) {}
   draw();
+  window.dispatchEvent(new Event('themechange'));
 };
+
+// ---- phone: jump links + fold long sections (desktop shows everything as before)
+(function(){
+  const fold = (sec, more, onlyMarked) => {      // onlyMarked: hide just the .mf parts
+    if (!sec || sec.hidden || sec.querySelector(':scope > .foldbtn')) return;
+    sec.classList.add('folded'); if (!onlyMarked) sec.classList.add('mobfold');
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'foldbtn';
+    const label = () => btn.textContent = sec.classList.contains('folded') ? more + ' ▾' : 'Show less ▴';
+    btn.onclick = () => { sec.classList.toggle('folded'); label(); if (sec.classList.contains('folded')) sec.scrollIntoView({block:'start'}); };
+    label(); sec.appendChild(btn);
+  };
+  try {
+    fold(document.getElementById('update'), 'Show the message');
+    fold(document.getElementById('billsCard'), 'Show all figures & notes', true);
+    fold(document.getElementById('health'), 'Show panel details');
+    fold(document.getElementById('alertsCard'), 'Show alerts');
+    const links = [['secToday','Today'],['secCharts','Charts'],['billsCard','Bill'],['health','Panels'],['alertsCard','Alerts']]
+      .filter(([id]) => { const el = document.getElementById(id); return el && !el.hidden; });
+    const nav = document.getElementById('jump');
+    nav.innerHTML = links.map(([id, t]) => `<a href="#${id}" data-id="${id}">${t}</a>`).join('');
+    if ('IntersectionObserver' in window){
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting)
+        nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.id === e.target.id)); }), {rootMargin:'-70px 0px -60% 0px'});
+      links.forEach(([id]) => io.observe(document.getElementById(id)));
+    }
+  } catch(e) { console.warn('mobile layout', e); }
+})();
 draw();
 </script>
 </body>
@@ -2069,6 +2383,137 @@ def probe():
                 break
             except DeyeError as e:
                 print(f"  device/history [{name}]: {e}")
+
+
+# ------------------------------------------------------------------ bills vs generation
+# bills.csv columns. Friendly headers like "Energy Import (kWh)" are recognised too.
+BILL_COLUMNS = {
+    "bill_no": ["bill no", "bill s no", "bill sno", "s no", "sno", "bill number", "no"],
+    "from": ["from", "billing from", "period from", "start"],
+    "to": ["to", "billing to", "period to", "end", "reading date"],
+    "import": ["import kwh", "energy import kwh", "energy import", "import", "total energy import"],
+    "export": ["export kwh", "energy export kwh", "energy export", "export", "total energy export"],
+    "meter": ["solar meter kwh", "solar generated kwh", "solar generated", "total solar energy generated",
+              "srtpv kwh", "solar kwh"],
+    "rate": ["export rate", "export rate rs unit", "rate rs unit", "rate as per ppa", "rate"],
+    "credit": ["credit", "solar credit rs", "solar credit", "amount payable to consumer"],
+    "fixed": ["fixed charges", "fixed charges rs"],
+    "energy": ["energy charges", "energy charges rs"],
+    "other": ["other charges", "other charges rs", "true up charges"],
+    "payable": ["net payable", "bill paid rs", "bill paid", "net payable amount", "amount paid"],
+    "notes": ["notes", "note", "remarks"],
+}
+_ALIAS = {re.sub(r"[^a-z0-9]+", " ", a).strip(): key for key, al in BILL_COLUMNS.items() for a in al}
+
+
+def _bill_date(text):
+    try:
+        t = str(text).strip().replace(".", "/").replace("-", "/")
+        a, b, c = t.split("/")
+        return date(int(a), int(b), int(c)) if len(a) == 4 else date(int(c), int(b), int(a))
+    except Exception:
+        return None
+
+
+def load_bills(path):
+    """Read bills.csv (dates DD/MM/YYYY; kWh and Rs as printed on the bill). Bad rows are skipped."""
+    p = Path(path)
+    if not p.exists():
+        return []
+    bills = []
+    with p.open(newline="", encoding="utf-8-sig") as f:
+        for n, raw in enumerate(csv.DictReader(f), start=2):
+            row = {}
+            for k, v in raw.items():
+                key = _ALIAS.get(re.sub(r"[^a-z0-9]+", " ", (k or "").lower()).strip())
+                if key:
+                    row[key] = (v or "").strip()
+            if not any(row.values()):
+                continue
+            frm, to = _bill_date(row.get("from")), _bill_date(row.get("to"))
+            if not frm or not to or to <= frm:
+                print(f"  bills.csv line {n}: skipped — From/To must be dates like 15/09/2026")
+                continue
+            val = lambda k: num(str(row.get(k)).replace(",", "")) if row.get(k) not in (None, "") else None
+            bills.append({"bill_no": row.get("bill_no") or "", "from": frm, "to": to,
+                          "import": val("import"), "export": val("export"), "meter": val("meter"),
+                          "rate": val("rate"), "credit": val("credit"), "fixed": val("fixed"),
+                          "energy": val("energy"), "other": val("other"), "payable": val("payable"), "notes": row.get("notes", "")})
+    bills.sort(key=lambda b: b["from"])
+    for i, b in enumerate(bills, start=1):
+        b["bill_no"] = b["bill_no"] or str(i)
+    return bills
+
+
+def analyse_bills(bills, daily, grid, today):
+    """Compare each bill's meters with the inverter's daily figures for the same dates.
+
+    Meters are read partway through a day, so the inverter total is given as a range:
+    low = whole days strictly between the readings, high = both reading days included,
+    best = first reading day included, last excluded."""
+    gen = {d: float(v) for d, v in daily}
+    out = []
+    for b in bills:
+        frm, to = b["from"], b["to"]
+        days = (to - frm).days
+        span = [frm + timedelta(days=k) for k in range(days + 1)]
+        g = lambda d: gen.get(d.isoformat(), 0.0)
+        low = sum(g(d) for d in span[1:-1])
+        best = sum(g(d) for d in span[:-1])
+        high = sum(g(d) for d in span)
+        first_gen = min((d for d, v in gen.items() if v > 0), default=None)
+        missing = [d.isoformat() for d in span[:-1]
+                   if d.isoformat() not in gen and (not first_gen or d.isoformat() >= first_gen)]
+        r = {"bill_no": b.get("bill_no", ""), "from": frm.isoformat(), "to": to.isoformat(),
+             "days": days, "notes": b["notes"],
+             "inv_low": round(low, 1), "inv_best": round(best, 1), "inv_high": round(high, 1),
+             "missing": missing, "import": b["import"], "export": b["export"], "meter": b["meter"],
+             "fixed": b["fixed"], "energy": b.get("energy"), "other": b["other"], "payable": b["payable"], "rate": b["rate"]}
+        if b["meter"] and best:
+            r["loss_best"] = round((best - b["meter"]) / best * 100, 2)
+            r["loss_low"] = round((low - b["meter"]) / low * 100, 2) if low else None
+            r["loss_high"] = round((high - b["meter"]) / high * 100, 2)
+        if b["import"] is not None and b["export"] is not None:
+            r["net"] = round(b["export"] - b["import"], 2)
+            if b["meter"]:
+                self_use = b["meter"] - b["export"]
+                use = self_use + b["import"]
+                r.update(self_use=round(self_use, 1), consumption=round(use, 1),
+                         self_pct=round(self_use / b["meter"] * 100, 1),
+                         solar_share=round(self_use / use * 100, 1) if use else None,
+                         use_per_day=round(use / days, 1), meter_per_day=round(b["meter"] / days, 1))
+        if b["credit"] is not None:
+            r["credit"] = b["credit"]
+        elif "net" in r:      # net import → nothing is paid to you
+            r["credit"] = round(r["net"] * b["rate"], 2) if r["net"] > 0 and b["rate"] else (0.0 if r["net"] <= 0 else None)
+        else:
+            r["credit"] = None
+        if b["payable"] is not None and r.get("consumption"):
+            r["cost_per_unit"] = round(b["payable"] / r["consumption"], 2)
+        # the inverter's own grid meter (only if the system has one)
+        gi = sum(grid.get(d.isoformat(), (0, 0))[0] for d in span[:-1])
+        ge = sum(grid.get(d.isoformat(), (0, 0))[1] for d in span[:-1])
+        if gi + ge > 0:
+            r["inv_import"], r["inv_export"] = round(gi, 1), round(ge, 1)
+        out.append(r)
+
+    since = None
+    last = next((r for r in reversed(out) if r.get("consumption")), None)
+    if last:
+        start = date.fromisoformat(last["to"])
+        elapsed = (today - start).days
+        if elapsed > 0:
+            inv = sum(gen.get((start + timedelta(days=k)).isoformat(), 0.0) for k in range(elapsed + 1))
+            loss = (last.get("loss_best") or 0) / 100
+            solar = inv * (1 - loss)
+            self_use = solar * last["self_pct"] / 100
+            use = last["use_per_day"] * elapsed
+            exp_ = solar - self_use
+            imp_ = max(0.0, use - self_use)
+            since = {"from": last["to"], "days": elapsed, "inverter": round(inv, 1),
+                     "solar": round(solar, 1), "export": round(exp_, 1), "import": round(imp_, 1),
+                     "net": round(exp_ - imp_, 1), "rate": last.get("rate")}
+    return {"bills": out, "since": since}
 
 
 # ------------------------------------------------------------------ resident update
@@ -2387,6 +2832,15 @@ def main():
                                send=not (args.demo or args.preview_update))
         if args.preview_update:
             print("\n----- resident message -----\n" + text + "\n----------------------------")
+    bills = load_bills(BILLS_CSV) or (globals().get("_DEMO_BILLS", []) if args.demo else [])
+    if bills:
+        data["bills"] = analyse_bills(bills, data.get("daily", []), data.get("grid", {}),
+                                      datetime.now(get_tz()).date())
+        lb = data["bills"]["bills"][-1]
+        if lb.get("loss_best") is not None:
+            print(f"Bills: {len(bills)} — latest {lb['from']} → {lb['to']}: meter {lb['meter']:,.0f} vs inverter "
+                  f"{lb['inv_best']:,.0f} kWh ({lb['loss_best']:+.1f}%)")
+    data.pop("grid", None)
     out = Path(OUTPUT_HTML)
     out.write_text(build_html(data), encoding="utf-8")
     print(f"Dashboard written to {out.resolve()}")
